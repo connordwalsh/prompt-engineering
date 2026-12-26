@@ -75,7 +75,7 @@ def verify(root, tracked=False):
     require(len(allowed) == len(index["distribution"]), "Duplicate distribution path")
     # Positive list independent of the manifest. Unknown files never become inputs.
     expected = set("""
-        AGENTS.md README.md WORKFLOW.md INSTALL.md CHECKS.md CONTRIBUTING.md LICENSE
+        AGENTS.md README.md WORKFLOW.md INSTALL.md INSTALL_PROMPT.txt CHECKS.md CONTRIBUTING.md LICENSE
         PROJECT_INITIALIZATION.md .codex/config.toml .gitattributes .gitignore
         .github/workflows/check.yml framework.json templates/PROFILE.md templates/PROJECTS.md
         docs/guide.md docs/examples.md docs/architecture.md docs/privacy.md docs/troubleshooting.md
@@ -93,6 +93,14 @@ def verify(root, tracked=False):
         require(not SENSITIVE.search(body), f"Possible private content in {name}")
         require("\x00" not in body, f"Binary content in {name}")
     check_links(files)
+    require(index["entrypoints"].get("install_prompt") == "INSTALL_PROMPT.txt",
+            "Missing installation prompt entrypoint")
+    prompt = files["INSTALL_PROMPT.txt"].rstrip("\n")
+    require("https://github.com/connordwalsh/prompt-engineering" in prompt.splitlines(),
+            "Installation prompt needs the repository URL")
+    block = f"```text\n{prompt}\n```"
+    require(files["README.md"].count(block) == 1,
+            "README installation prompt differs from INSTALL_PROMPT.txt or is duplicated")
     require(tomllib.loads(files[".codex/config.toml"]) == {
         "features": {"memories": False},
         "memories": {"use_memories": False, "generate_memories": False},

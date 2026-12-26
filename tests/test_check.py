@@ -31,6 +31,12 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaises(FileNotFoundError):
             verify(self.root)
 
+    def test_install_prompt_drift(self):
+        with (self.root / "INSTALL_PROMPT.txt").open("a", encoding="utf-8") as f:
+            f.write("\nExtra step only in the standalone copy.\n")
+        with self.assertRaisesRegex(ValueError, "README installation prompt"):
+            verify(self.root)
+
     def test_pcs_must_continue(self):
         self.index["routes"]["PCS"]["starts_new_draft"] = True
         self.save()

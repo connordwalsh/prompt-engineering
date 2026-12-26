@@ -3,6 +3,7 @@
   "entrypoints": {
     "instructions": "AGENTS.md",
     "install": "INSTALL.md",
+    "install_prompt": "INSTALL_PROMPT.txt",
     "purpose": "PROJECT_INITIALIZATION.md",
     "behavioral_checks": "CHECKS.md",
     "reference": "docs/architecture.md"
@@ -80,6 +81,7 @@
     "CHECKS.md",
     "CONTRIBUTING.md",
     "INSTALL.md",
+    "INSTALL_PROMPT.txt",
     "LICENSE",
     "PROJECT_INITIALIZATION.md",
     "README.md",

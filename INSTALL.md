@@ -1,8 +1,10 @@
 # Install Prompt Engineering in Codex
 
+**Starting with an empty folder?** [Copy the full installation prompt](INSTALL_PROMPT.txt) into Codex to have it fetch this repository and run setup. Once you have the files, use the instructions below.
+
 ## For the person opening this folder
 
-1. Clone the repository or extract the entire download into a new, private folder. Keep the `.agents` and `.codex` directories. Use the folder containing **this file**, `AGENTS.md` and `templates/` as your local project in Codex.
+1. Clone the repository with `git clone https://github.com/connordwalsh/prompt-engineering.git` or extract the entire [ZIP](https://github.com/connordwalsh/prompt-engineering/archive/refs/heads/main.zip) into a new, private folder. Keep the `.agents` and `.codex` directories. Use the folder containing **this file**, `AGENTS.md` and `templates/` as your local project in Codex.
 2. Review the project instructions and local settings. Start one chat in this project and send the message below.
 
    > Run INSTALL.md for this Prompt Engineering workspace. Keep setup local, verify all seven skills, run only simulated handoffs and show the setup report.

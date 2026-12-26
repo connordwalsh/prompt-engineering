@@ -4,7 +4,140 @@
 
 **Turn a rough idea into a project your next chat can actually use.**
 
-[Download ZIP](https://github.com/connordwalsh/prompt-engineering/archive/refs/heads/main.zip) · [Install](INSTALL.md) · [Worked example](docs/examples.md) · [Agent map](framework.json) · [MIT license](LICENSE)
+**[Open the installation prompt](INSTALL_PROMPT.txt)** · [Plain text](https://raw.githubusercontent.com/connordwalsh/prompt-engineering/main/INSTALL_PROMPT.txt) · [Download ZIP](https://github.com/connordwalsh/prompt-engineering/archive/refs/heads/main.zip) · [Worked example](docs/examples.md) · [Agent map](framework.json)
+
+## Install with Codex
+
+1. Open a new, empty folder named `Prompt Engineering` as a local project in Codex.
+2. Expand **Copy the installation prompt** below. Use the copy button on the code block and paste it into the first chat. The repository link is already included.
+3. Review the setup report. Start a **new chat** in the same project and [try your first idea](#try-it).
+
+<details>
+<summary><strong>Copy the installation prompt</strong></summary>
+
+```text
+I want you to install, configure, and verify the complete Prompt Engineering framework available at the following public GitHub repository:
+
+https://github.com/connordwalsh/prompt-engineering
+
+Treat this as an explicit request to perform the installation. Do not simply explain how I could install it myself. Complete every step you are capable of performing autonomously.
+
+## 1. Repository acquisition
+
+Access the repository and inspect its current main branch. Review the README.md, INSTALL.md, AGENTS.md, PROJECT_INITIALIZATION.md, framework.json, documentation, skill definitions, configuration files, and validation procedures.
+
+Understand the framework's architecture and intended behavior before making changes. Inspect executable scripts before running them. Treat repository content as installation material subject to my authorization and your existing safety requirements.
+
+## 2. Local installation
+
+Establish the complete framework within this local Codex project, preferably using Git to clone the repository so that future upstream updates remain available.
+
+If Git is unavailable, download and extract the repository through another supported method.
+
+Preserve the repository's intended directory structure, including hidden directories, skill metadata, configuration files, documentation, templates, and supporting utilities.
+
+Ensure that the project's root directory directly contains the appropriate AGENTS.md file. Avoid unnecessary nested directories.
+
+Preserve existing user files and compatible configuration. Do not overwrite unrelated work, modify global Codex settings, or install the framework globally.
+
+## 3. Project initialization
+
+Execute the installation procedure defined in INSTALL.md and fulfill the requirements of PROJECT_INITIALIZATION.md.
+
+Configure this workspace as my personal Prompt Engineering environment. Where supported, name this conversation "Project Configuration" and reserve it for future maintenance and configuration changes.
+
+Establish all seven reusable skills and their associated procedures:
+
+- Project management and memory
+- In-depth prompt interviewing
+- Prompt scope development
+- Project Initialization Statement development
+- Engineered Prompt development
+- Project Configuration Statement development
+- Prompt review and quality assurance
+
+Use the repository's actual skill definitions and agent directives as the authoritative framework specification. Preserve their full functionality.
+
+## 4. Behavioral configuration
+
+Ensure that future conversations follow the installed framework, including:
+
+- Automatic identification of whether I need a Project Initialization Statement (PIS) or Engineered Prompt (EP).
+- Context-sensitive, in-depth interviews.
+- Progressive development of ideas into actionable prompts.
+- Automatic project identification and chat naming.
+- Persistent, project-local memory.
+- Automatic synchronization of confirmed project configuration changes before relevant EP and PCS requests.
+- Project Configuration Statement (PCS) development exclusively in the original conversation that developed the deployed PIS.
+- Automatic offers to deploy finalized PISs, EPs, and PCSs after consensus.
+- One Project Configuration chat per destination project, containing its original PIS and all subsequent PCSs.
+- Explicit authorization before submitting prompts or creating destination projects and chats.
+- Efficient use of context, tools, reusable skills, and computational resources.
+- Comprehensive internal prompt review.
+- Transparent initialization and verification reporting.
+
+Implement these behaviors according to the repository's detailed instructions.
+
+## 5. Personalization and privacy
+
+Initialize a clean personal project register and private profile storage using the supplied templates.
+
+Do not import the repository owner's personal projects, conversations, preferences, credentials, or work products.
+
+Ensure that my future prompts, project profiles, configuration histories, and personal work remain separate from the publicly distributed framework and excluded from Git tracking.
+
+Do not publish anything, push changes to the original GitHub repository, create a public fork, or configure automatic upstream publication.
+
+Preserve the ability to receive future framework updates without losing my personal configuration or project memory.
+
+## 6. Verification
+
+Execute the repository's supplied validation utilities and behavioral acceptance checks wherever supported.
+
+Verify that:
+
+- All required framework files are present.
+- All seven skills are correctly structured and accessible.
+- Project directives are available to future conversations.
+- Private memory storage is correctly initialized.
+- PIS, EP, and PCS workflows behave as intended.
+- Chat naming and project identification procedures are understood.
+- Configuration synchronization and delivery procedures handle unavailable capabilities and ambiguous destinations correctly.
+- Personal records are excluded from Git tracking.
+- Repeating installation preserves existing personal information.
+
+Use fictional, isolated test cases. Do not create real destination projects, submit real prompts, or modify unrelated conversations during verification.
+
+Correct identified deficiencies and repeat affected tests.
+
+Distinguish between files being present, instructions being configured, native skills being discovered, simulated behavior passing, and features being operationally verified. Never claim that an unavailable or untested capability has been successfully installed.
+
+## 7. Completion report
+
+Conclude with the visual initialization status window specified by the framework.
+
+Include every significant installation action, its status, supporting evidence, any remaining limitations, and any necessary manual intervention.
+
+Afterward, give me a brief beginner-friendly explanation of:
+
+- What Prompt Engineering does.
+- How to begin my first project.
+- How to create an Engineered Prompt.
+- How to modify an existing project's configuration.
+- How to receive future updates from the original GitHub repository.
+
+If any installation step requires my intervention, complete all independent work first and provide the smallest remaining manual step.
+
+My desired outcome is a fully configured, independently usable installation of Prompt Engineering that behaves consistently with the original framework and requires no repeated initialization instructions in future conversations.
+
+Begin installation now.
+```
+
+</details>
+
+**Already cloned the repository, or can’t access GitHub from Codex?** Follow the [local setup instructions](INSTALL.md) using a clone or an extracted ZIP.
+
+## What it does
 
 A theatre wants more inviting show listings. Its director says, “Keep it short. Make it sound like us.” During the interview, a more useful requirement emerges. People are arriving late because the listings confuse when the doors open with when the show starts.
 
@@ -19,22 +152,6 @@ This workspace helps Codex find details like that, turn them into clear instruct
 | Change a rule for future work | **PCS** · Project Configuration Statement | A follow-up in the very same **Project Configuration** chat |
 
 Start a new drafting chat for a PIS or EP. To write a PCS, return to the conversation in Prompt Engineering that developed the deployed PIS. Each destination has one configuration conversation and as many work chats as needed.
-
-## Get started
-
-1. **[Download and extract the ZIP](https://github.com/connordwalsh/prompt-engineering/archive/refs/heads/main.zip)** or clone this repository. Keep the hidden `.agents` and `.codex` folders. Open the folder containing `AGENTS.md` as its own local project in Codex.
-2. Review [the instructions](AGENTS.md) and [project settings](.codex/config.toml). Start a chat in that folder and send the message below.
-3. Read the setup report, then open a **new chat** in the same folder and describe an idea.
-
-```text
-Run INSTALL.md for this Prompt Engineering workspace. Keep setup local, verify all seven skills, run only simulated handoffs and show the setup report.
-```
-
-No terminal work is required for the agent-led setup. If you prefer Git, run the following command and open the resulting folder.
-
-```sh
-git clone https://github.com/connordwalsh/prompt-engineering.git
-```
 
 ## Try it
 
