@@ -1,0 +1,100 @@
+{
+  "format_version": 1,
+  "entrypoints": {
+    "instructions": "AGENTS.md",
+    "install": "INSTALL.md",
+    "purpose": "PROJECT_INITIALIZATION.md",
+    "behavioral_checks": "CHECKS.md",
+    "reference": "docs/architecture.md"
+  },
+  "skills": {
+    "manage-pe-projects": ".agents/skills/manage-pe-projects/SKILL.md",
+    "interview-for-prompt": ".agents/skills/interview-for-prompt/SKILL.md",
+    "develop-prompt-scope": ".agents/skills/develop-prompt-scope/SKILL.md",
+    "write-project-initialization": ".agents/skills/write-project-initialization/SKILL.md",
+    "write-implementation-prompt": ".agents/skills/write-implementation-prompt/SKILL.md",
+    "write-project-configuration": ".agents/skills/write-project-configuration/SKILL.md",
+    "review-implementation-prompt": ".agents/skills/review-implementation-prompt/SKILL.md"
+  },
+  "routes": {
+    "PIS": {
+      "starts_new_draft": true,
+      "writer": "write-project-initialization",
+      "destination": "Project Configuration",
+      "method": "first_message"
+    },
+    "EP": {
+      "starts_new_draft": true,
+      "writer": "write-implementation-prompt",
+      "destination": "new_work_chat",
+      "method": "first_message"
+    },
+    "PCS": {
+      "starts_new_draft": false,
+      "writer": "write-project-configuration",
+      "requires": "original_PE_conversation_and_deployed_PIS",
+      "destination": "verified_PIS_recipient_thread",
+      "method": "follow_up"
+    }
+  },
+  "common": {
+    "resolve": "manage-pe-projects",
+    "interview": "interview-for-prompt",
+    "scope": "develop-prompt-scope",
+    "review": "review-implementation-prompt",
+    "refresh_before": [
+      "EP",
+      "PCS"
+    ],
+    "delivery_requires_explicit_user_authorization": true,
+    "live_handoffs_during_setup": false
+  },
+  "memory": {
+    "register_template": "templates/PROJECTS.md",
+    "profile_template": "templates/PROFILE.md",
+    "local_only": [
+      "PROJECTS.md",
+      "profiles/"
+    ]
+  },
+  "distribution": [
+    ".agents/skills/develop-prompt-scope/SKILL.md",
+    ".agents/skills/develop-prompt-scope/agents/openai.yaml",
+    ".agents/skills/interview-for-prompt/SKILL.md",
+    ".agents/skills/interview-for-prompt/agents/openai.yaml",
+    ".agents/skills/manage-pe-projects/SKILL.md",
+    ".agents/skills/manage-pe-projects/agents/openai.yaml",
+    ".agents/skills/review-implementation-prompt/SKILL.md",
+    ".agents/skills/review-implementation-prompt/agents/openai.yaml",
+    ".agents/skills/write-implementation-prompt/SKILL.md",
+    ".agents/skills/write-implementation-prompt/agents/openai.yaml",
+    ".agents/skills/write-project-configuration/SKILL.md",
+    ".agents/skills/write-project-configuration/agents/openai.yaml",
+    ".agents/skills/write-project-initialization/SKILL.md",
+    ".agents/skills/write-project-initialization/agents/openai.yaml",
+    ".codex/config.toml",
+    ".gitattributes",
+    ".github/workflows/check.yml",
+    ".gitignore",
+    "AGENTS.md",
+    "CHECKS.md",
+    "CONTRIBUTING.md",
+    "INSTALL.md",
+    "LICENSE",
+    "PROJECT_INITIALIZATION.md",
+    "README.md",
+    "WORKFLOW.md",
+    "docs/architecture.md",
+    "docs/examples.md",
+    "docs/guide.md",
+    "docs/privacy.md",
+    "docs/troubleshooting.md",
+    "framework.json",
+    "templates/PROFILE.md",
+    "templates/PROJECTS.md",
+    "tests/test_check.py",
+    "tests/test_setup.py",
+    "tools/check.py",
+    "tools/setup.py"
+  ]
+}

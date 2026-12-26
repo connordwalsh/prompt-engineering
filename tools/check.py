@@ -1,0 +1,141 @@
+"""Validate the portable Codex workspace without opening its private register."""
+import argparse
+import json
+from pathlib import Path
+import posixpath
+import re
+import stat
+import subprocess
+import sys
+import tomllib
+
+
+ROOT = Path(__file__).resolve().parents[1]
+RULES = {
+    "PIS": ("write-project-initialization", True, "Project Configuration", "first_message"),
+    "EP": ("write-implementation-prompt", True, "new_work_chat", "first_message"),
+    "PCS": ("write-project-configuration", False, "verified_PIS_recipient_thread", "follow_up"),
+}
+COMMON = {
+    "resolve": "manage-pe-projects",
+    "interview": "interview-for-prompt",
+    "scope": "develop-prompt-scope",
+    "review": "review-implementation-prompt",
+}
+SENSITIVE = re.compile(
+    r"(?i)(?:\b[A-Z]:[\\/](?!/)|/(?:Users|home)/[\w.-]+/|"
+    r"\b[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\b|"
+    r"\bg-p-[0-9a-f]{16,}\b|\bgh[pousr]_[A-Za-z0-9]{25,}|"
+    r"github_pat_[A-Za-z0-9_]{30,}|\bsk-[A-Za-z0-9_-]{25,}|"
+    r"-----BEGIN (?:[A-Z]+ )?PRIVATE KEY-----|"
+    r"https?://[^/\s]+:[^/\s]+@|[\w.+-]+@[\w.-]+\.[a-z]{2,})"
+)
+
+
+def require(condition, reason):
+    if not condition:
+        raise ValueError(reason)
+
+
+def read(root, name):
+    """Check every path component before reading a public UTF-8 file."""
+    path = root
+    for part in name.split("/"):
+        require(part not in ("", ".", "..") and "\\" not in part and ":" not in part,
+                "Invalid distribution path")
+        path = path / part
+        info = path.lstat()
+        require(not stat.S_ISLNK(info.st_mode) and not (
+            getattr(info, "st_file_attributes", 0) & stat.FILE_ATTRIBUTE_REPARSE_POINT
+        ), f"Unexpected link in {name}")
+    require(stat.S_ISREG(info.st_mode) and 0 < info.st_size < 500_000,
+            f"Unexpected size or type for {name}")
+    return path.read_text(encoding="utf-8")
+
+
+def check_links(files):
+    for name, body in files.items():
+        if not name.endswith(".md"):
+            continue
+        for url in re.findall(r"\[[^\]\n]*\]\(([^)\n]+)\)", body):
+            if url.startswith("https://"):
+                continue
+            link, _, anchor = url.partition("#")
+            target = posixpath.normpath(posixpath.join(posixpath.dirname(name), link)) if link else name
+            require(target in files, f"Missing or nonpublic link target in {name}")
+            if anchor:
+                headings = re.findall(r"^#+ (.+)$", files[target], re.M)
+                anchors = {re.sub(r"[^\w -]", "", h.lower()).replace(" ", "-") for h in headings}
+                require(anchor in anchors, f"Unresolved section link in {name}")
+
+
+def verify(root, tracked=False):
+    index = json.loads(read(root, "framework.json"))
+    allowed = set(index["distribution"])
+    require(len(allowed) == len(index["distribution"]), "Duplicate distribution path")
+    # Positive list independent of the manifest. Unknown files never become inputs.
+    expected = set("""
+        AGENTS.md README.md WORKFLOW.md INSTALL.md CHECKS.md CONTRIBUTING.md LICENSE
+        PROJECT_INITIALIZATION.md .codex/config.toml .gitattributes .gitignore
+        .github/workflows/check.yml framework.json templates/PROFILE.md templates/PROJECTS.md
+        docs/guide.md docs/examples.md docs/architecture.md docs/privacy.md docs/troubleshooting.md
+        tools/check.py tools/setup.py tests/test_check.py tests/test_setup.py
+    """.split())
+    skills = set(COMMON.values()) | {v[0] for v in RULES.values()}
+    for skill in skills:
+        expected.update({f".agents/skills/{skill}/{p}" for p in ("SKILL.md", "agents/openai.yaml")})
+    require(expected == allowed, "Distribution list differs from the public file set")
+    if tracked:
+        names = subprocess.check_output(["git", "ls-files", "-z"], cwd=root).decode().split("\0")
+        require(set(names) - {""} == allowed, "Git index differs from the public file set")
+    files = {name: read(root, name) for name in sorted(allowed)}
+    for name, body in files.items():
+        require(not SENSITIVE.search(body), f"Possible private content in {name}")
+        require("\x00" not in body, f"Binary content in {name}")
+    check_links(files)
+    require(tomllib.loads(files[".codex/config.toml"]) == {
+        "features": {"memories": False},
+        "memories": {"use_memories": False, "generate_memories": False},
+    }, "Review project settings before sharing")
+    require(index["format_version"] == 1, "Unknown map format")
+    require(set(index["entrypoints"].values()) <= allowed, "Unknown entrypoint")
+    require(set(index["skills"]) == skills, "Unexpected skill inventory")
+    for skill, path in index["skills"].items():
+        require(path == f".agents/skills/{skill}/SKILL.md", f"Wrong path for {skill}")
+        require(path in files["AGENTS.md"], f"Missing directive link for {skill}")
+        header = files[path].split("---\n", 2)
+        require(len(header) == 3 and not header[0] and header[2].strip(), f"Invalid skill {skill}")
+        fields = dict(line.split(": ", 1) for line in header[1].splitlines())
+        require(fields["name"] == skill and json.loads(fields["description"]).strip(),
+                f"Check frontmatter in {skill}")
+        ui = files[f".agents/skills/{skill}/agents/openai.yaml"]
+        for key in ("display_name", "short_description"):
+            field = re.search(rf"^  {key}: (.+)$", ui, re.M)
+            require(field and json.loads(field[1]).strip(), f"Check {key} in {skill}")
+    require(set(index["routes"]) == set(RULES), "Unexpected routes")
+    for key, expected_route in RULES.items():
+        route = index["routes"][key]
+        require(tuple(route[k] for k in ("writer", "starts_new_draft", "destination", "method"))
+                == expected_route, f"Incorrect route for {key}")
+    common = index["common"]
+    require(all(common[k] == v for k, v in COMMON.items()), "Incorrect shared steps")
+    require(common["delivery_requires_explicit_user_authorization"] is True and
+            common["live_handoffs_during_setup"] is False and
+            common["refresh_before"] == ["EP", "PCS"], "Review delivery or refresh settings")
+    require(len(re.findall(r"^## \d+\. ", files["PROJECT_INITIALIZATION.md"], re.M)) == 9,
+            "Expected nine initialization sections")
+    require(sum(row.startswith("| ") for row in files["templates/PROJECTS.md"].splitlines())
+            == 3, "Unexpected records in the starter register")
+    return len(files), len(skills)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--tracked", action="store_true", help="Also compare every Git index path")
+    try:
+        count, skills = verify(ROOT, parser.parse_args().tracked)
+    except (ValueError, KeyError, OSError, TypeError, subprocess.CalledProcessError) as exc:
+        print(f"Check failed. {exc}", file=sys.stderr)
+        sys.exit(1)
+    print(f"Checked {count} public files, {skills} skills, local links and routing contracts.")
+    print("Use CHECKS.md for behavioral trials and INSTALL.md for client discovery.")

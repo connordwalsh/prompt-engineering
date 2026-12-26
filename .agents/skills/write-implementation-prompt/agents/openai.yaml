@@ -1,0 +1,3 @@
+interface:
+  display_name: "Engineered Prompt"
+  short_description: "Draft an EP using the matching project expectations"

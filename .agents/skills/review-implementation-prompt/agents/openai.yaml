@@ -1,0 +1,3 @@
+interface:
+  display_name: "Prompt review"
+  short_description: "Verify project fit, setup reporting and acceptance checks"

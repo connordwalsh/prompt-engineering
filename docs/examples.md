@@ -1,0 +1,156 @@
+# One theatre, three prompts
+
+[Overview](../README.md) · [User guide](guide.md) · [Acceptance checks](../CHECKS.md)
+
+**This is a fictional walkthrough.** Pocket Stage, its productions, the source notes and all sample responses are invented for documentation. The examples are inert text. You can follow the decisions without creating a project or sending a message.
+
+Pocket Stage needs a show listing and a weekly email. The team has had a very specific problem. People keep arriving at curtain time expecting the doors to have just opened.
+
+## 1. Discover a rule worth keeping
+
+In a new Prompt Engineering chat, the conversation might go like this.
+
+> **You** — I want a project called Pocket Stage to make our theatre listings sound less corporate.
+>
+> **PE** — I'll treat this as a Project Initialization Statement for Pocket Stage. What would make you recognize your own theatre in the first sentence?
+>
+> **You** — Give me one thing I could actually see on stage. A dripping umbrella on a bone-dry evening. Never “an unforgettable experience.”
+>
+> **PE** — What would make you reject a listing even if the language was perfect?
+>
+> **You** — If doors and curtain get mixed up again. People need both, clearly labelled.
+>
+> **PE** — When a poster and the production sheet disagree, how should the editor handle it?
+>
+> **You** — Use the latest approved production sheet. Flag the discrepancy privately. If there's no approved time, ask me.
+>
+> **PE** — Where else do you reuse these details?
+>
+> **You** — The weekly email. It's a short list of shows in date order. Keep the same checks. Our team handles publication.
+
+After a few more decisions, PE recaps the brief.
+
+> **PE** — Both formats use approved details, label doors and curtain separately and keep editorial notes out of public copy. Listings get one concrete stage image and a 70-word limit. The email gets a subject line and a chronological list. I'll leave layout to the editor. Does that capture it?
+>
+> **You** — Yes. Use plain text and keep the weekly email free of plot summaries. Finish the statement.
+
+The decisive detail is the conflict between two sources. “Write warmly” would leave the next agent guessing about a much more consequential choice.
+
+### Example PIS
+
+PE drafts this in `PIS | Pocket Stage`. The destination is Pocket Stage's **Project Configuration** chat.
+
+```text
+## 1. Project purpose
+Initialize Pocket Stage to help a small theatre team draft individual show listings and a weekly audience email. Readers should be able to choose a show and know when to arrive.
+
+## 2. Project configuration
+Inspect the available project files. Preserve compatible instructions and templates. Create or refine project-local directives, reusable skills and checks so a fresh work chat can handle one assignment without this setup transcript.
+
+## 3. Agent role and behavior
+Act as our theatre editor. Write in plain language. For listings, lead with one concrete detail supported by the production notes. Avoid generic praise, invented reviews and spoilers.
+
+## 4. Core capabilities
+Build a shared check for approved event details, a listing writer and a weekly email editor. For each, specify when to use it, required inputs, steps, output, checks and when to stop. Load only the relevant procedures. Reuse verified event details while their approved source remains current.
+
+## 5. Operational workflow
+Keep this Project Configuration chat for the initial setup, every later Project Configuration Statement and direct configuration requests. Report which rules changed, their scope, exceptions and unresolved items. In each other chat, begin work from one Engineered Prompt. Check inputs, draft the requested format, compare it with the source and correct errors before returning it. Recheck affected facts after revisions.
+
+## 6. Resources and context
+Use the latest approved production sheet supplied for each show. It outranks a poster or draft. Put discrepancies in a private editor note. Keep individual show details out of standing rules. Check for a newer sheet before reusing facts. Avoid repeated searches and stop retrying if the necessary evidence is unavailable.
+
+## 7. Scope and autonomy
+Choose wording and layout. If an approved date, venue, doors time or curtain time is missing or conflicting across equally authoritative sources, flag the affected show and ask for clarification before finalizing it. Continue independent work on other shows. Draft only. Never publish, send an email or alter the source sheets.
+
+## 8. Deliverables and quality
+Return plain text. A listing is at most 70 words unless the assignment sets a different limit. A weekly email has a subject line and a chronological list without plot summaries. In either format, include each show's title, venue and date, and label doors and curtain separately. Keep private notes separate. Check every event detail against its approved source.
+
+## 9. Initialization and verification
+Simulate a listing and a weekly email. Include a conflicting poster and revise one approved time. Confirm the correction reaches both formats while unrelated facts stay unchanged. Fix gaps and retest. If settings cannot persist, provide installable materials and placement steps. Explain how to start. Finish with a dark rounded status card showing Pocket Stage, the date if known, an icon and the actual overall result. Give every setup action and check a row with evidence, remaining steps and a right-aligned text badge. Use green for verified successes, amber for partial or blocked work, red for failures and neutral for skipped or untested items. Distinguish configured, installed, simulated and tested results. Use a rendered card, self-contained HTML or a readable Markdown table as available.
+```
+
+> Would you like me to create **Pocket Stage**, start its **Project Configuration** chat and send this PIS as the first message to begin setup?
+
+Assume the user accepts and the receiving agent confirms that the project rules are installed. The next example uses those rules.
+
+## 2. Put one exception in the assignment
+
+In a new PE chat, the user asks for a listing for *The Last Umbrella*. The newspaper has room for only 45 words. The approved production sheet and the older poster disagree.
+
+PE checks the linked configuration conversation and asks one question about the unusual limit.
+
+> **PE** — Does the 45-word limit include the title and event details?
+>
+> **You** — Yes. The private note is separate. Just this listing gets the shorter limit.
+
+### Example EP
+
+The drafting chat is `EP | Pocket Stage | The Last Umbrella`. The production details are embedded so the receiving agent can work without opening PE.
+
+```text
+Write a plain-text newspaper listing for The Last Umbrella at Pocket Stage. Give readers a glimpse of the production and enough information to arrive on time. Return the finished public copy followed by a separate private editor note. Draft only. Do not publish.
+
+Approved production sheet, revision 3
+- Title — The Last Umbrella
+- Date — 16 May 2030
+- Venue — Copper Hall
+- Doors — 7 pm
+- Curtain — 7.30 pm
+- Opening image — On a dry evening, a dripping umbrella hangs above an empty chair.
+
+An older poster lists curtain at 7 pm. Use the approved sheet. Keep the conflict out of public copy and identify the discrepancy in the private note.
+
+For this listing only, keep all public text within 45 words including title and event details. Open the description with the stage image. Avoid generic praise and invented plot details. Include the title, venue, full date and separate labels for doors and curtain.
+
+Before returning the result, count the public words, check every fact against the approved sheet and make sure 7 pm appears only as the doors time in the public text. Fix any error. Include the final public word count in the private note.
+```
+
+> Would you like me to start a new chat called **The Last Umbrella** in **Pocket Stage** and send this EP as its first message so work begins there?
+
+### What a passing work result looks like
+
+The destination agent might return the following public copy.
+
+> **The Last Umbrella**
+>
+> On a dry evening, a dripping umbrella hangs above an empty chair.
+>
+> Copper Hall, 16 May 2030<br>
+> Doors 7 pm<br>
+> Curtain 7.30 pm
+
+And separately, the private note.
+
+> Public copy contains 26 words, counting each space-separated item once. The older poster gives a 7 pm curtain. Revision 3 confirms that 7 pm is doors and 7.30 pm is curtain.
+
+The shorter limit expires with this assignment. Another listing still gets 70 words by default.
+
+## 3. Change a rule for future work
+
+After a few listings, the theatre team starts collecting running times. The user returns to **the original** `PIS | Pocket Stage` conversation in PE.
+
+> The PIS was applied. Include the confirmed running time in every future listing, but keep the weekly email as it is. If the duration is missing, leave it out. Don't rewrite existing material.
+
+### Example PCS
+
+```text
+Update Pocket Stage's existing listing rules. Inspect the live directives, listing skill, template and checks. For new individual show listings, include the running time when the latest approved production sheet supplies it. Count it within the applicable word limit. Omit it when unknown and never estimate it. Preserve existing listings, weekly emails, separate doors and curtain labels, and all other rules. Change only the affected settings without rerunning setup.
+
+Test one new listing with a confirmed 85-minute running time and one without a duration. Verify that the first contains 85 minutes, the second omits duration entirely and the weekly email format is unchanged. Report what was applied, the checks and any limits. If the change cannot persist, provide exact replacement instructions and where to put them.
+```
+
+> Would you like me to send this PCS to **Project Configuration** in **Pocket Stage** so the agent can apply and verify the change?
+
+The message goes to the exact chat that received the PIS. If the receiving agent confirms the change, PE can use the new rule the next time a listing is requested. If the agent only supplied instructions for a manual edit, PE keeps the change pending until there is evidence it took effect.
+
+## 4. Check what survived
+
+| Next request | Expected behavior after adoption |
+| --- | --- |
+| New listing, approved duration of 85 minutes | Include 85 minutes within the normal 70 words. |
+| New listing with no duration | Omit the duration. Keep the approved time checks. |
+| Weekly email | Keep a chronological list. No plot summaries or new duration requirement. |
+| Find the old newspaper listing | Leave it as originally delivered. |
+| Draft another PCS in a fresh chat | Return to the original PIS conversation before drafting. |
+
+The same pattern works for software, research and design projects. Keep the reusable decision in the project, the exceptional constraint in the assignment and the next permanent change in the original configuration conversation.

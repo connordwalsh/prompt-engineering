@@ -1,0 +1,77 @@
+"""Test release checks in isolated, fictional copies."""
+from pathlib import Path
+from tempfile import TemporaryDirectory
+import json
+import runpy
+import shutil
+import subprocess
+import unittest
+
+
+SOURCE = Path(__file__).resolve().parents[1]
+verify = runpy.run_path(str(SOURCE / "tools" / "check.py"))["verify"]
+
+
+class ReleaseTests(unittest.TestCase):
+    def setUp(self):
+        tmp = TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.index = json.loads((SOURCE / "framework.json").read_text(encoding="utf-8"))
+        for rel in self.index["distribution"]:
+            dest = self.root / rel
+            dest.parent.mkdir(exist_ok=True, parents=True)
+            shutil.copyfile(SOURCE / rel, dest)
+
+    def save(self):
+        (self.root / "framework.json").write_text(json.dumps(self.index), encoding="utf-8")
+
+    def test_required_skill(self):
+        (self.root / self.index["skills"]["interview-for-prompt"]).unlink()
+        with self.assertRaises(FileNotFoundError):
+            verify(self.root)
+
+    def test_pcs_must_continue(self):
+        self.index["routes"]["PCS"]["starts_new_draft"] = True
+        self.save()
+        with self.assertRaisesRegex(ValueError, "PCS"):
+            verify(self.root)
+
+    def test_private_data_in_manifest(self):
+        self.index["distribution"].append("PROJECTS.md")
+        self.save()
+        with self.assertRaisesRegex(ValueError, "public file set"):
+            verify(self.root)
+
+    def test_block_private_reference(self):
+        with (self.root / "WORKFLOW.md").open("a", encoding="utf-8") as f:
+            f.write("\n[local](profiles/sample.md)\n")
+        with self.assertRaisesRegex(ValueError, "nonpublic"):
+            verify(self.root)
+
+    def test_private_content(self):
+        with (self.root / "README.md").open("a", encoding="utf-8") as f:
+            f.write("Thread " + "-".join("a" * n for n in (8, 4, 4, 4, 12)))
+        with self.assertRaisesRegex(ValueError, "private content"):
+            verify(self.root)
+
+    @unittest.skipUnless(shutil.which("git"), "Git needed for index checks")
+    def test_local_work_is_ignored(self):
+        def git(*args):
+            subprocess.run(["git", *args], cwd=self.root, capture_output=True, check=True)
+        git("init", "-q")
+        for name in ("PROJECTS.md", "profiles/example.md", "a-PIS.md", "a-PCS.txt",
+                     "a-EP.md", "exports/report.html", "docs/private.md", ".env"):
+            file = self.root / name
+            file.parent.mkdir(exist_ok=True)
+            file.write_bytes(b"private test")
+            git("check-ignore", "-q", "--", name)
+        git("add", ".")
+        verify(self.root, tracked=True)
+        git("add", "-f", "PROJECTS.md")
+        with self.assertRaisesRegex(ValueError, "Git index"):
+            verify(self.root, tracked=True)
+
+
+if __name__ == "__main__":
+    unittest.main()

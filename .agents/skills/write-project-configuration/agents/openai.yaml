@@ -1,0 +1,3 @@
+interface:
+  display_name: "Project Configuration Statement"
+  short_description: "Draft a PCS and offer delivery to the existing project chat"

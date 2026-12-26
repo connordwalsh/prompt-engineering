@@ -1,0 +1,7 @@
+# Keep chats in Prompt Engineering independent of Codex memories.
+[features]
+memories = false
+
+[memories]
+use_memories = false
+generate_memories = false
