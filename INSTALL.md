@@ -2,6 +2,8 @@
 
 **Starting with an empty folder?** [Copy the full installation prompt](INSTALL_PROMPT.txt) into Codex to have it fetch this repository and run setup. Once you have the files, use the instructions below.
 
+**Updating an existing installation?** Use the [one-time update prompt](docs/updates.md#enable-it-once). Keep the original workspace and its private files.
+
 ## For the person opening this folder
 
 1. Clone the repository with `git clone https://github.com/connordwalsh/prompt-engineering.git` or extract the entire [ZIP](https://github.com/connordwalsh/prompt-engineering/archive/refs/heads/main.zip) into a new, private folder. Keep the `.agents` and `.codex` directories. Use the folder containing **this file**, `AGENTS.md` and `templates/` as your local project in Codex.
@@ -73,6 +75,8 @@ Run [CHECKS.md](CHECKS.md) with its fictional scenarios. Compare each simulated 
 For normal use, verify that the PIS goes to one **Project Configuration** chat, every PCS continues that exact thread and each EP starts a separate assignment. An offer goes outside the copyable prompt. Only clear approval of sending the final version to the specified destination authorizes a handoff. A missing capability calls for an honest status and the smallest manual step. An uncertain submission needs verification before a retry.
 
 ### 5. Report the outcome
+
+Offer [optional framework updates](docs/updates.md) after completing local verification. Explain that a Git clone can check on new drafting chats and optionally through an hourly user timer. Ask once whether the user wants either mode, unless they have already chosen. Leave both off by default. Enabling updates is a separate maintenance action requiring explicit consent. Keep local PE preferences in an ignored `PERSONAL.md` when requested. Verify that personal files remain untracked.
 
 Correct issues within the authorized local setup boundary and rerun the affected checks. If a file is missing, identify the exact path for recovery from a clean download. If the folder is read-only, identify what remains unsaved and the minimum step needed. Existing personal records and customizations must survive a repeat run.
 

@@ -78,8 +78,8 @@ def verify(root, tracked=False):
         AGENTS.md README.md WORKFLOW.md INSTALL.md INSTALL_PROMPT.txt CHECKS.md CONTRIBUTING.md LICENSE
         PROJECT_INITIALIZATION.md .codex/config.toml .gitattributes .gitignore
         .github/workflows/check.yml framework.json templates/PROFILE.md templates/PROJECTS.md
-        docs/guide.md docs/examples.md docs/architecture.md docs/privacy.md docs/troubleshooting.md
-        tools/check.py tools/setup.py tests/test_check.py tests/test_setup.py
+        docs/guide.md docs/examples.md docs/architecture.md docs/privacy.md docs/troubleshooting.md docs/updates.md
+        tools/check.py tools/setup.py tools/update.py tests/test_check.py tests/test_setup.py tests/test_update.py
     """.split())
     skills = set(COMMON.values()) | {v[0] for v in RULES.values()}
     for skill in skills:
@@ -95,6 +95,12 @@ def verify(root, tracked=False):
     check_links(files)
     require(index["entrypoints"].get("install_prompt") == "INSTALL_PROMPT.txt",
             "Missing installation prompt entrypoint")
+    require(index["entrypoints"].get("updates") == "docs/updates.md"
+            and index["entrypoints"].get("updater") == "tools/update.py"
+            and ".git/pe-updater.py check" in files["AGENTS.md"]
+            and "PERSONAL.md" in files["AGENTS.md"]
+            and set(index["memory"]["local_only"]) == {"PERSONAL.md", "PROJECTS.md", "profiles/"},
+            "Review private settings and opt-in update instructions")
     prompt = files["INSTALL_PROMPT.txt"].rstrip("\n")
     require("https://github.com/connordwalsh/prompt-engineering" in prompt.splitlines(),
             "Installation prompt needs the repository URL")

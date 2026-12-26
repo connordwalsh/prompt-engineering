@@ -35,4 +35,4 @@ Review [privacy boundaries](docs/privacy.md) before opening a pull request. Incl
 
 ## Updates
 
-The maintainer publishes reviewed framework changes from a separate working environment. An installation has no automatic upstream write access. To update your own clean clone, inspect incoming changes and use `git pull --ff-only`. If you customized tracked files, preserve those changes before merging. For ZIP installations, extract a fresh copy, inspect the differences and keep any local records in a private location. See [the update procedure](docs/troubleshooting.md).
+The maintainer publishes reviewed framework changes from a separate working environment. Keep automatic updates off in contribution checkouts. [Personal installations](docs/updates.md) can opt into tested fast-forwards. Preserve the private file exclusions and backward compatibility with the pinned helper. When a new path or format requires a new helper, document how to review and enable it before relying on that change.

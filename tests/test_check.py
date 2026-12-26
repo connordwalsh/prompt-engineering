@@ -66,7 +66,7 @@ class ReleaseTests(unittest.TestCase):
         def git(*args):
             subprocess.run(["git", *args], cwd=self.root, capture_output=True, check=True)
         git("init", "-q")
-        for name in ("PROJECTS.md", "profiles/example.md", "a-PIS.md", "a-PCS.txt",
+        for name in ("PERSONAL.md", "PROJECTS.md", "profiles/example.md", "a-PIS.md", "a-PCS.txt",
                      "a-EP.md", "exports/report.html", "docs/private.md", ".env"):
             file = self.root / name
             file.parent.mkdir(exist_ok=True)

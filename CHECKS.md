@@ -48,4 +48,10 @@ Run these as simulations in the setup conversation. Keep all sample state in mem
 2. Simulate a confirmed rollback. A later eligible PCS request in the original PE chat must check again from the last reliable checkpoint, reverse the affected rule and preserve both outcomes. Replaying the same entries must not duplicate history. Do not poll between requests or read work chats.
 3. Simulate a missing link, a gap in history and a failed profile save. Disclose the relevant limit, never claim a full refresh or advance past a gap, and ask only when it matters to the request. After recovery, resume from the last reliable checkpoint.
 
+## Private preferences and framework updates
+
+1. Simulate a private `PERSONAL.md` requesting brief recaps. Apply it to a new PIS and an EP. An explicit request for a detailed recap wins for that assignment. Preserve the original PCS eligibility and handoff boundaries.
+2. Simulate a fresh install, a disabled installation and an offline request. None starts an update. For an opted-in clone, check once at the start of a new drafting chat. Simulate a blocked check and continue drafting with the available rules. Never read a destination project to check the framework.
+3. Simulate an edited shared skill. Expect the automatic update to pause. Keep the edit, offer a private backup and review before moving any preference. The [offline tests](tests/test_update.py) cover Git changes and rollback in temporary clones. Actual scheduling requires separate consent and host verification.
+
 After any correction, repeat the affected trial and one unaffected trial. End with no fictional records or live destination actions.

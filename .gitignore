@@ -52,6 +52,7 @@
 !/docs/guide.md
 !/docs/privacy.md
 !/docs/troubleshooting.md
+!/docs/updates.md
 !/framework.json
 !/templates/
 !/templates/PROFILE.md
@@ -59,10 +60,13 @@
 !/tests/
 !/tests/test_check.py
 !/tests/test_setup.py
+!/tests/test_update.py
 !/tools/
 !/tools/check.py
 !/tools/setup.py
+!/tools/update.py
 
-# Never share working memory.
+# Never share personal preferences or working memory.
+/PERSONAL.md
 /PROJECTS.md
 /profiles/

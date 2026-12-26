@@ -6,6 +6,8 @@
 
 **[Open the installation prompt](INSTALL_PROMPT.txt)** · [Plain text](https://raw.githubusercontent.com/connordwalsh/prompt-engineering/main/INSTALL_PROMPT.txt) · [Download ZIP](https://github.com/connordwalsh/prompt-engineering/archive/refs/heads/main.zip) · [Worked example](docs/examples.md) · [Agent map](framework.json)
 
+**Already installed? [Enable automatic updates](docs/updates.md#enable-it-once)** with a one-time prompt. Keep your private preferences and project memory. Choose checks when you start drafting or add an hourly check while signed in.
+
 ## Install with Codex
 
 1. Open a new, empty folder named `Prompt Engineering` as a local project in Codex.
@@ -80,7 +82,7 @@ Implement these behaviors according to the repository's detailed instructions.
 
 ## 5. Personalization and privacy
 
-Initialize a clean personal project register and private profile storage using the supplied templates.
+Initialize only missing personal project storage using the supplied templates. Preserve all existing private records.
 
 Do not import the repository owner's personal projects, conversations, preferences, credentials, or work products.
 
@@ -88,7 +90,9 @@ Ensure that my future prompts, project profiles, configuration histories, and pe
 
 Do not publish anything, push changes to the original GitHub repository, create a public fork, or configure automatic upstream publication.
 
-Preserve the ability to receive future framework updates without losing my personal configuration or project memory.
+Preserve the ability to receive future framework updates without losing my personal configuration or project memory. Keep individual drafting preferences in an ignored PERSONAL.md. Never overwrite an existing register, profile or customization.
+
+After local verification, offer the optional updates in docs/updates.md. Explain checks on new drafting chats and the optional hourly timer. Leave both off unless I opt in. If I do, follow the setup guide and verify the modes I chose.
 
 ## 6. Verification
 
@@ -168,6 +172,7 @@ This is a Codex workspace with instructions, seven project skills and optional P
 | Capability | How it works |
 | --- | --- |
 | Guided discovery and review | Instructions and skill files guide the agent. No separate prompt service or API key is required by this repository. |
+| [Optional updates](docs/updates.md) | A clean Git clone can follow tested changes on the official main branch. Local edits pause the update. Personal preferences in `PERSONAL.md` stay private. |
 | Project memory | Setup creates a local register and profiles. Before an EP or eligible PCS, PE checks the linked configuration chat for confirmed changes when access permits. |
 | Chat naming and delivery | Availability depends on the client and permissions. A manual handoff always remains available. |
 | Verification | The installer reports file checks, skill discovery and simulated outcomes separately. Run [the checks](CHECKS.md) after changes. |

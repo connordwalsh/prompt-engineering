@@ -11,6 +11,7 @@ The repository distributes a prompt-writing workflow. Your project names, decisi
 | [AGENTS.md](../AGENTS.md), [project skills](architecture.md#seven-skill-contracts) and [PE initialization statement](../PROJECT_INITIALIZATION.md) | Reusable rules and procedures | Yes, after reviewing the changes |
 | [Register template](../templates/PROJECTS.md) and [profile template](../templates/PROFILE.md) | Generic starting structure | Yes, keep them free of real records |
 | [Acceptance checks](../CHECKS.md) and documentation | Public instructions and fictional examples | Yes, use invented fixtures |
+| Local `PERSONAL.md` | Your preferences for how PE drafts and communicates | No |
 | Local `PROJECTS.md` | Active and archived project names, aliases, locations and profile links | No |
 | Local `profiles/` | Project decisions, exceptions, deployment evidence, conversation references and refresh checkpoints | No |
 | Drafts, implementation prompts, initialization statements and configuration changes for your projects | Work created in your own conversations | No |
@@ -23,6 +24,8 @@ The repository's own `PROJECT_INITIALIZATION.md` explains how PE is set up. Keep
 ## What the agent reads and writes
 
 **During setup**, use the files in this checkout and the fictional cases in the checks. Installation requires no scan of your projects or live trial deliveries. Repeating setup should preserve existing local records.
+
+**During [optional framework updates](updates.md)**, the pinned helper contacts GitHub for the official check result and public Git history. It never pushes local work or scans project profiles. A timer checks only the framework. It has no role in reading the configuration chats of other projects.
 
 **During drafting**, prompts stay in the conversation unless you request a file or approve delivery. PE can title the drafting chat, maintain the local register and save a concise project brief. It may consult available project listings when resolving an unknown project, refreshing the register or preparing a delivery. It should read only the profile belonging to the selected project. If two projects share a name, verify the destination before using its defaults.
 
@@ -46,12 +49,12 @@ If you use Git, inspect file names and changes locally before pushing. These opt
 
 ```sh
 git status --short --ignored
-git ls-files -- PROJECTS.md profiles/
+git ls-files -- PERSONAL.md PROJECTS.md profiles/
 git diff --cached --name-only
 git diff --cached
 ```
 
-- The second command should return no tracked local register or profiles. The public templates live under `templates/`.
+- The second command should return no tracked preferences, local register or profiles. The public templates live under `templates/`.
 - Check both the names and contents of staged files. Look for real project names, prompt text, local paths, identifiers, screenshots and credentials. Keep the inspection output private.
 - Add only the specific framework files you intend to share. Ignore rules do not protect a file that is already tracked or deliberately force-added.
 - Use synthetic examples in issues, pull requests and test reports. Remove identifying details from filenames and error excerpts as well as message bodies.

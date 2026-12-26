@@ -4,6 +4,8 @@
     "instructions": "AGENTS.md",
     "install": "INSTALL.md",
     "install_prompt": "INSTALL_PROMPT.txt",
+    "updates": "docs/updates.md",
+    "updater": "tools/update.py",
     "purpose": "PROJECT_INITIALIZATION.md",
     "behavioral_checks": "CHECKS.md",
     "reference": "docs/architecture.md"
@@ -54,6 +56,7 @@
     "register_template": "templates/PROJECTS.md",
     "profile_template": "templates/PROFILE.md",
     "local_only": [
+      "PERSONAL.md",
       "PROJECTS.md",
       "profiles/"
     ]
@@ -91,12 +94,15 @@
     "docs/guide.md",
     "docs/privacy.md",
     "docs/troubleshooting.md",
+    "docs/updates.md",
     "framework.json",
     "templates/PROFILE.md",
     "templates/PROJECTS.md",
     "tests/test_check.py",
     "tests/test_setup.py",
+    "tests/test_update.py",
     "tools/check.py",
-    "tools/setup.py"
+    "tools/setup.py",
+    "tools/update.py"
   ]
 }

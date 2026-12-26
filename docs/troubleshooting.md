@@ -37,18 +37,8 @@ Verify the target and the last confirmed update in its **Project Configuration**
 
 ## Update an installation
 
-Back up `PROJECTS.md` and `profiles/` privately. Save any customized rules separately. For a Git clone, inspect incoming changes before updating.
+Use the [one-time prompt and migration guide](updates.md) for automatic or manual updates, including older clones and ZIPs. Back up your private files first. Keep customized rules and local records out of the public checkout history.
 
-```sh
-git status --short
-git fetch origin
-git diff --stat HEAD..origin/main
-git diff HEAD..origin/main
-git pull --ff-only
-```
+If you missed a release, check the [last successful check](updates.md#controls-and-recovery), the timer if enabled and the latest [GitHub run](https://github.com/connordwalsh/prompt-engineering/actions/workflows/check.yml). A pending run or a modified tracked file pauses the update. Preserve those edits. An offline check never authorizes a reset.
 
-If the checkout has conflicting edits or diverged history, stop and reconcile those changes first. Never use a destructive reset to update this workspace.
-
-For a ZIP, extract the new version into a fresh folder. Review the changes. Bring over your local register and profiles privately, keeping their relative paths. Keep the original folder until you verify the new installation. Local conversation IDs may depend on the client and account. Copying a file cannot recreate a conversation.
-
-Re-run [installation](../INSTALL.md) and the [behavioral checks](../CHECKS.md) after updating. Check one linked project before relying on automatic delivery.
+After updating, reopen the workspace for skill discovery and repeat relevant [behavioral checks](../CHECKS.md). Never reinitialize personal project memory to fix an update.
