@@ -17,7 +17,7 @@ A **Project Configuration Statement (PCS)** changes standing rules after deploym
 
 The [PCS writer](.agents/skills/write-project-configuration/SKILL.md) builds on the original decisions and any updates already applied. A single adjustment can take one sentence. A larger change can cover several connected workflows. There is no fixed template.
 
-Once you agree on the PCS, PE offers to send it to the same **Project Configuration** chat that received the PIS. Every PCS goes there, even if you rename the chat. You can also ask the configuration agent for changes directly in that chat. Say yes to send it there, or ask for the prompt alone. PE checks delivery and reports whether the change took effect. If sending is unavailable, paste it into that same chat and tell PE what was applied. If the PIS is still a draft, revise it directly. A one-time exception for one recipe belongs in an EP.
+With each finished PCS, PE asks whether to send it to the same **Project Configuration** chat that received the PIS for implementation and check the result here. Every PCS goes there, even if you rename the chat. You can also ask the configuration agent for changes directly in that chat. Say yes to send it there, or ask for the prompt alone. PE waits for the answer and checks the change against the approved PCS. If sending is unavailable, paste it into that same chat and tell PE what was applied. If the PIS is still a draft, revise it directly. A one-time exception for one recipe belongs in an EP.
 
 ## What PE remembers
 
@@ -27,7 +27,7 @@ Before each new EP or eligible PCS, PE checks the linked **Project Configuration
 
 The check runs when you request a prompt. It reads only the verified configuration conversation and saves a brief update in the project profile. If the link is missing or history is incomplete, PE tells you what it couldn’t verify and asks for details only when they matter.
 
-Ask “List active projects,” “Refresh the register,” “What do you remember about Family Cookbook?” or “Archive Family Cookbook.” Updates happen during drafting and refreshes. The profile separates intended behavior from evidence of deployment and stores the project and its single configuration chat reference when available.
+Ask “List active projects,” “Refresh the register,” “What do you remember about Family Cookbook?” or “Archive Family Cookbook.” PE updates the profile during drafting, implementation reviews and refreshes. The profile separates intended behavior from evidence of deployment and stores the project and its single configuration chat reference when available.
 
 ## How a draft develops
 
@@ -35,8 +35,14 @@ Ask “List active projects,” “Refresh the register,” “What do you remem
 2. **[Develop the scope](.agents/skills/develop-prompt-scope/SKILL.md).** Compare the goal with an outcome that would disappoint you. Work through an ordinary case, a complication and the tradeoffs worth deciding.
 3. **Write the prompt.** The [PIS writer](.agents/skills/write-project-initialization/SKILL.md) specifies recurring skills, efficient workflows, checks and an initialization status window. Its follow-up PCS addresses only the requested changes. The [EP writer](.agents/skills/write-implementation-prompt/SKILL.md) gives a work chat one complete assignment.
 4. **[Check the handoff](.agents/skills/review-implementation-prompt/SKILL.md).** You'll get the complete prompt in one copyable block. Ask for revisions here to get a full replacement.
-5. **Set up a new project if you want.** After agreement on a PIS, PE offers to create the project, name its chat `Project Configuration` and send the PIS as the first message. One yes authorizes those steps. If the project already exists, PE checks what remains. If a control is unavailable, PE explains the remaining manual step. The initializer’s report shows which settings and skills actually took effect.
+5. **Set up a new project if you want.** With the finished PIS, PE asks whether to create the project, start its `Project Configuration` chat, send the PIS for implementation and check the result here. One yes covers those steps. For an existing project, PE checks what remains.
 6. **Start the work if you want.** Once we've agreed on an EP, PE will show the proposed chat name and project when asking whether to start work. Saying yes sends the EP as the first message. Codex names the chat and checks the result automatically. It uses the short task name unless you specify a title or the project has its own naming rule. You can decline, request edits, or say “Just give me the prompt.” If there are two projects with the same name, PE will clarify the destination. If direct creation is unavailable, copy the EP into the intended project yourself.
+
+## After you approve a PIS or PCS
+
+The configuration agent implements the statement. Your original PE chat, such as `PIS | Family Cookbook`, waits for that specific response, checks the approved requirements against the available evidence and gives you one short summary. It tells you what changed, what PE could verify, what the other agent reported without proof and any next step. An EP still starts its own work chat.
+
+For example, PE might verify that new cards default to metric and report that the requested cups exception has no test result. That exception stays unverified. If the wait is interrupted, PE checks again on your next message in the original PIS chat. If the destination is inaccessible, you can paste its result there. PE never sends a duplicate to check progress.
 
 ## What deeper discovery looks like
 

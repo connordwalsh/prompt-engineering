@@ -35,6 +35,8 @@ The repository's own `PROJECT_INITIALIZATION.md` explains how PE is set up. Keep
 
 The recipient receives the reviewed body, including any facts and examples deliberately embedded in it. Inspect that body before accepting the offer. For a secret or a private source, describe the resource the recipient needs and how to obtain authorized access. Keep credentials, personal access tokens, private register links and unrelated context out of the prompt.
 
+**During [implementation verification](architecture.md#verifying-a-statement-after-delivery)**, PE follows the specific PIS or PCS response in the linked configuration chat. It may inspect relevant saved settings and test evidence where read access permits. PE summarizes the result in the original PIS conversation. This check creates no standing monitor, reads no work chats and sends no follow-up instructions.
+
 ## Limits of local storage
 
 Local project files, Codex conversations and Git history have different visibility. The register is a working file on your machine. A chat may be visible to the services, accounts or workspace members involved in that conversation. Copying a prompt into a destination makes its content available there. Check the destination and its audience before sending.

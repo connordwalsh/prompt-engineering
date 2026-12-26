@@ -42,7 +42,7 @@ Start a new drafting chat for a PIS or EP. To write a PCS, return to the convers
 
 Codex should infer that you want a PIS, keep the name and ask one focused question. It explores a real scenario, checks what would make an otherwise good result disappointing, and works out what can be delegated. You can ask it to move faster.
 
-After agreeing on a draft, you receive **one copyable prompt**. When supported, Codex also offers to deliver it. Saying yes to delivery can start work in another project. Approving the wording alone sends nothing. Say “Just give me the prompt” to handle delivery yourself.
+You receive **one copyable prompt**. For a PIS or PCS, PE asks whether to send the statement to **Project Configuration** for implementation. If you agree, PE follows the result and [checks and summarizes it](docs/guide.md#what-happens-when-you-say-yes) in your original PIS chat. For an EP, the offer starts a new work chat. Approving the wording alone sends nothing. Say “Just give me the prompt” to handle delivery yourself.
 
 ## What runs locally
 

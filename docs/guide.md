@@ -41,7 +41,7 @@ When title controls are available, PE names the drafting chat and verifies new d
 2. **Explore the difference between a passable result and one you'd use.** Expect one focused question at a time. A substantial new idea might take six to ten questions. A settled brief might take one or none. Examples, near misses and decisions about what can be sacrificed carry more weight than a long list of adjectives.
 3. **Review a short recap.** Correct assumptions and delegate routine choices. PE walks through a typical case and a complication. For a new project it compares two recurring jobs to find the rules they should share.
 4. **Review the complete prompt.** Read it as if you just opened a fresh chat. Could you start work using only the supplied information? Would you know when to stop? Ask for a revision and PE returns a complete replacement by default.
-5. **Choose delivery.** The prompt is one copyable block. An optional question outside it names the proposed action. “The wording looks right” approves the text. A clear yes to the delivery question authorizes the action it describes.
+5. **Choose delivery.** The prompt is one copyable block. For a PIS or PCS, PE automatically asks just below it whether to send the statement for implementation and check the result here. “The wording looks right” approves the text. A clear yes to the delivery question authorizes the action it describes.
 
 Useful directions at any point include “Give me two interpretations with consequences,” “Keep asking about the audience,” “Leave the technical choices to the agent,” and “Use your judgment and finish.”
 
@@ -49,9 +49,11 @@ Useful directions at any point include “Give me two interpretations with conse
 
 | Offer | Authorized action | What to verify afterward |
 | --- | --- | --- |
-| Deploy a PIS | Create or locate the agreed project, open its single configuration chat and submit the PIS | The setup report lists actual files, skills, checks and limitations. A simulated trial and an installed capability are different outcomes. |
+| Deploy a PIS | Create or locate the agreed project and send the PIS to its single configuration chat for setup | PE checks the installed rules, skills and required trials against the PIS. |
 | Start an EP | Open one new work chat in the selected project and submit the EP | The intended assignment started in the right place. The receiving agent still has to complete it. |
-| Send a PCS | Post one follow-up in the existing chat that received the PIS | The agent reports which settings changed, how it checked them and what remains pending. |
+| Send a PCS | Ask the agent to implement the change in the same chat that received the PIS | PE checks the requested change and whether the agent preserved exceptions and unrelated rules. |
+
+**Look for the summary in your original PIS chat.** When the configuration agent reports completion, PE automatically compares the result with your approved statement. It summarizes what it could verify, what the agent reported, any limits or exceptions and what remains to do. You don't need to request a separate review. If the wait is interrupted, PE [resumes the check](troubleshooting.md#implementation-is-still-pending) when you next use that conversation.
 
 Automatic delivery depends on the controls and permissions available in your Codex environment. A project folder alone doesn't establish that a project was created in the app. If a step is unavailable, complete just that step. For manual delivery, copy the text inside the prompt block, including any internal code samples. Leave out the outer fence and PE's offer. Provide any required attachments at the destination.
 
@@ -67,7 +69,7 @@ If you ask for a PCS in an unrelated PE chat, PE directs you to the original PIS
 
 ## What PE remembers
 
-The private local register and project profiles hold names, standing decisions, relevant verification evidence and the references needed to reconnect the two projects. A finalized PIS saves the agreed plan. The destination's report establishes what was installed.
+The private local register and project profiles hold names, standing decisions, relevant verification evidence and the references needed to reconnect the two projects. A finalized PIS saves the agreed plan. PE records confirmed results separately.
 
 Before each new EP or eligible PCS request, PE checks the linked configuration chat for confirmed changes when available. This includes a new request in an older conversation. It preserves exceptions, accounts for reversals and leaves proposals and one-off requests out of the defaults. The check runs on demand. It doesn't monitor work chats or run a background service.
 

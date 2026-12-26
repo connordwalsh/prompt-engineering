@@ -151,6 +151,17 @@ def verify(root, tracked=False):
     require(common["delivery_requires_explicit_user_authorization"] is True and
             common["live_handoffs_during_setup"] is False and
             common["refresh_before"] == ["EP", "PCS"], "Review delivery or refresh settings")
+    require(common.get("implementation_review") == {
+        "routes": ["PIS", "PCS"],
+        "offer": "with_reviewed_statement",
+        "trigger": "matching_implementation_result",
+        "verify_against": "approved_statement",
+        "summarize_in": "original_PE_PIS_conversation",
+        "resume_pending_on_return": True,
+    }, "Review the statement implementation workflow")
+    procedure = "manage-pe-projects/SKILL.md#verify-and-summarize-implementation"
+    for path in ("AGENTS.md", *(index["skills"][RULES[k][0]] for k in ("PIS", "PCS"))):
+        require(procedure in files[path], f"Missing implementation review link in {path}")
     require(len(re.findall(r"^## \d+\. ", files["PROJECT_INITIALIZATION.md"], re.M)) == 9,
             "Expected nine initialization sections")
     require(sum(row.startswith("| ") for row in files["templates/PROJECTS.md"].splitlines())

@@ -8,6 +8,8 @@ This is a blank reference. Leave it out of project matching. Create a separate c
 - Originating PE PIS conversation and reference if available
 - Confirmed destination type, project reference and one verified Project Configuration thread reference shared by the PIS and all PCSs, even after a rename
 - Latest agreed PIS decisions and relevant revisions
+- Pending PIS or PCS implementation, if any, with approved version reference, submission turn and destination link. Keep separate references for overlapping requests.
+- Matching result reference, verification status, evidence and unresolved gaps. Record which outcome was summarized in the original PE PIS conversation separately from the refresh checkpoint.
 - Project creation, Project Configuration chat creation, PIS submission and actual configuration status, each with evidence and unresolved limitations
 
 ## Standing brief

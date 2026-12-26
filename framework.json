@@ -50,6 +50,14 @@
       "PCS"
     ],
     "delivery_requires_explicit_user_authorization": true,
+    "implementation_review": {
+      "routes": ["PIS", "PCS"],
+      "offer": "with_reviewed_statement",
+      "trigger": "matching_implementation_result",
+      "verify_against": "approved_statement",
+      "summarize_in": "original_PE_PIS_conversation",
+      "resume_pending_on_return": true
+    },
     "live_handoffs_during_setup": false
   },
   "memory": {

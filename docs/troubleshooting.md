@@ -31,6 +31,12 @@ Read the last verified step in the handoff. If the project already exists, selec
 
 After manual configuration, tell the originating PIS conversation which changes actually took effect. Keep enough context to distinguish partial installation from success. A title can help locate a conversation, but titles can be changed or reused.
 
+## Implementation is still pending
+
+Return to the original PIS conversation in PE. If the active wait ended early, PE resumes the check there against the same submission. Keep the statement in place. Sending it again could repeat the change.
+
+If PE cannot read the matching response, share the relevant completion report or check results in that conversation. Leave out credentials and unrelated content. PE distinguishes what the agent reported from what it can verify and identifies any remaining step.
+
 ## The next prompt uses an old decision
 
 Verify the target and the last confirmed update in its **Project Configuration** chat. A discussion, an unsent draft or a one-off instruction may intentionally leave the profile unchanged. If the client cannot read the relevant history, provide the confirmed decision and its scope in the original PE conversation. Keep credentials and unrelated messages out of the summary.

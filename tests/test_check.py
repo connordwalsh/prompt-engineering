@@ -60,6 +60,19 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "PCS"):
             verify(self.root)
 
+    def test_statement_review_is_tied_to_the_result_and_original_chat(self):
+        review = self.index["common"]["implementation_review"]
+        for key, wrong in (("routes", ["EP", "PIS", "PCS"]), ("routes", ["PIS"]),
+                           ("trigger", "submission"), ("summarize_in", "destination"),
+                           ("resume_pending_on_return", False)):
+            with self.subTest(key=key, wrong=wrong):
+                previous = review[key]
+                review[key] = wrong
+                self.save()
+                with self.assertRaisesRegex(ValueError, "statement implementation"):
+                    verify(self.root)
+                review[key] = previous
+
     def test_private_data_in_manifest(self):
         self.index["distribution"].append("PROJECTS.md")
         self.save()

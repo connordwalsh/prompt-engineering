@@ -65,7 +65,7 @@ Inspect [the project settings](.codex/config.toml). The defaults request that Co
 
 Run [CHECKS.md](CHECKS.md) with its fictional scenarios. Compare each simulated decision with the expected outcome. Include a complication, a revision, a corrected issue and a retest where appropriate. Inspect the available capability descriptions for naming, project creation, new chats, existing-chat messaging, reading and status checks. Check each capability separately without making calls to other projects. The tool examples in the skills are environment-specific.
 
-For normal use, verify that the PIS goes to one **Project Configuration** chat, every PCS continues that exact thread and each EP starts a separate assignment. An offer goes outside the copyable prompt. Only clear approval of sending the final version to the specified destination authorizes a handoff. A missing capability calls for an honest status and the smallest manual step. An uncertain submission needs verification before a retry.
+For normal use, verify that the PIS goes to one **Project Configuration** chat, every PCS continues that exact thread and each EP starts a separate assignment. An offer goes outside the copyable prompt. Only clear approval of sending the final version to the specified destination authorizes a handoff. For a PIS or PCS, check that the offer includes implementation and that the original PE PIS chat verifies and summarizes the matching result automatically. Test this with simulated outcomes only. A missing capability calls for an honest status and the smallest manual step. An uncertain submission needs verification before a retry.
 
 ### 5. Configure automatic updates
 

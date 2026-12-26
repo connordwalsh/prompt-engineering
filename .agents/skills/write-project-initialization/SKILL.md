@@ -19,7 +19,7 @@ Use the following structure by default, with a focused paragraph under each head
 6. **Resources and context.** Identify inputs, access, alternatives, what persists, and what stays in one task. Make enduring guidance available independently of chat history.
 7. **Scope and autonomy.** Specify responsibilities, exclusions, decisions the agent can make and actions requiring permission.
 8. **Deliverables and quality.** Describe recurring outputs, formats, standards, and observable evidence of success in work chats. Keep example assignments illustrative.
-9. **Initialization and verification.** Direct the agent to configure the project and test a representative incoming prompt, a complication, and a revision without executing live assignments. Require corrections, retests, how to start, and honest limitations. If persistence is unavailable, return complete installable materials and placement instructions. Include the visual report requirements below.
+9. **Initialization and verification.** Require the agent to implement the PIS and report completion, partial success or blockers in this same configuration chat with specific saved locations, effective rules, checks and evidence for each outcome. Direct the agent to configure the project and test a representative incoming prompt, a complication, and a revision without executing live assignments. Require corrections, retests, how to start, and honest limitations. If persistence is unavailable, return complete installable materials and placement instructions. Include the visual report requirements below.
 
 ## Include these requirements in the PIS itself
 
@@ -31,8 +31,8 @@ In section 9, instruct the initializer to finish with a visible, compact status 
 
 Use the user's language. On revision, update all affected sections and preserve other decisions. Review the result, then follow the PE project register procedure to save the finalized standing expectations before sending the complete prompt in a single copyable fenced block. Drafting ends here. Never perform setup or example assignments in PE.
 
-## Offer deployment after consensus
+## Offer implementation with the reviewed PIS
 
-For a first deployment, once the user has settled the scope or delegated remaining choices, ask once outside the block whether to create the named project, open its **Project Configuration** chat and send this PIS as the first message to begin setup. If the user agrees after delivery, ask then without repeating the PIS. Tailor the offer to existing resources and available controls. Skip it after a decline, a prompt-only request, a prior offer for this version, an explicit deployment instruction or confirmed prior deployment.
+For a first deployment, automatically ask once immediately after the complete reviewed PIS whether to create the named project, start its **Project Configuration** chat with this PIS for implementation, then verify and summarize the result here. Do not wait for separate wording approval to ask. Tailor the offer to existing resources and available controls. Skip it after a decline, a prompt-only request, a prior offer for this version, an explicit deployment instruction or confirmed prior deployment.
 
-Use [PE project management](../manage-pe-projects/SKILL.md) to check the destination and carry out only the steps explicitly requested or accepted. Approval of the wording alone leaves the statement unsent. On edits, review the revised version and ensure authorization covers it. Keep the offer and any PE notes out of the PIS. Report delivery separately from the initializer's verified results.
+Use [PE project management](../manage-pe-projects/SKILL.md) to check the destination and carry out only the steps explicitly requested or accepted. Approval of the wording alone leaves the statement unsent. On edits, review the revised version and ensure authorization covers it. Keep the offer and any PE notes out of the PIS. After confirmed delivery, automatically [verify and summarize implementation](../manage-pe-projects/SKILL.md#verify-and-summarize-implementation) in this original PE PIS chat. Keep submission and verified results separate.

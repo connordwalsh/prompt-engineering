@@ -43,7 +43,9 @@ flowchart TD
     J --> K{Explicit delivery permission?}
     K -->|No| L[Leave prompt with user]
     K -->|Yes| N[Verify destination and deliver once]
-    N --> O[Check submission and outcome separately]
+    N --> O[Check submission]
+    O -->|PIS or PCS| P[Match the implementation report to the statement]
+    P --> Q[Verify and summarize in the original PE PIS chat]
 ```
 
 The two starting options in a new drafting chat are a **Project Initialization Statement (PIS)** and an **Engineered Prompt (EP)**. A **Project Configuration Statement (PCS)** continues the original PE conversation after that project's PIS has been deployed. A user confirmation of deployment suffices. Ask once if the status is unclear. An explicit request to edit the PIS document remains a document revision.
@@ -60,7 +62,7 @@ Keep the two configuration-related conversation references separate. The first i
 
 | Skill | Inputs | Expected result and stopping point |
 | --- | --- | --- |
-| [Manage PE projects](../.agents/skills/manage-pe-projects/SKILL.md) | Request, project identity, available metadata and relevant private profile | Resolve the destination, maintain local references and check standing rules. Stop before a write to an ambiguous destination. |
+| [Manage PE projects](../.agents/skills/manage-pe-projects/SKILL.md) | Request, project identity, available metadata and relevant private profile | Resolve the destination, maintain local references, check standing rules and verify PIS and PCS outcomes. Stop before a write to an ambiguous destination. |
 | [Interview for a prompt](../.agents/skills/interview-for-prompt/SKILL.md) | User's idea, route, known facts and unsettled choices | Ask one useful question at a time. Recap the goal and distinguish decisions from assumptions. Respect delegation and requests to finish. |
 | [Develop scope](../.agents/skills/develop-prompt-scope/SKILL.md) | Agreed goal, dependencies, constraints and exceptions | Walk through one representative case and a complication. Resolve consequential additions before treating them as required. |
 | [Write a PIS](../.agents/skills/write-project-initialization/SKILL.md) | Recurring work, resources, autonomy, standards and verification needs | Write nine sections by default. Delegate skill implementation and verification to the receiving agent. |
@@ -69,6 +71,14 @@ Keep the two configuration-related conversation references separate. The first i
 | [Review the prompt](../.agents/skills/review-implementation-prompt/SKILL.md) | Complete draft, current decisions and applicable project rules | Read as a fresh recipient. Repair gaps, remove unsupported assumptions and return one complete replacement on revision. |
 
 The writer returns a single fenced block in the user's language. The outer fence must be longer than any embedded fence. Only the prompt body goes to the recipient. Keep the delivery offer, drafting transcript, profile references and review notes out of the message.
+
+## Verifying a statement after delivery
+
+For each reviewed PIS or eligible PCS, automatically ask once outside the block whether to send it for implementation, then verify and summarize the result here. Wait for explicit approval of this version and destination. Skip the question if the user declines, requests only the prompt or has already authorized this delivery. Never repeat the offer for the same version or redeploy a PIS on a document edit.
+
+After an authorized send, the original PE PIS conversation follows only the matching response in the verified configuration thread. Use targeted waits during the active turn. Match the submission and response to the approved statement, even if other messages have arrived since. A finished turn or a bare “done” provides no proof of installation.
+
+Compare every requirement with the reported changes and checks. Where access permits, inspect the relevant saved settings or test results independently using read-only checks. For a PCS, check both the changed behavior and an unaffected case. Summarize the result once in the original PE PIS chat. Separate verified changes from reported claims, exceptions, remaining gaps and the next step. Save only confirmed changes to standing rules. This review is separate from the profile refresh below.
 
 ## Refreshing a project profile
 
@@ -104,5 +114,6 @@ The capabilities below are independent. Check what the current client actually e
 | New chat and first message | Verify explicit approval of the current version and destination. Check that essential inputs can reach the recipient. | Keep the complete prompt available. Check for an existing submission before suggesting another attempt. |
 | Follow-up message | Verify the same project and original PIS thread again at send time. | Preserve the PCS. Never create a replacement chat for it. |
 | Delivery and outcome | Distinguish creation, submission and actual execution. | Report the last verified step. If a send times out, look for that submission before retrying. |
+| PIS or PCS verification | Match the implementation report and evidence to the exact submission. | If the wait is interrupted or access fails, mark verification pending. Resume in the original PIS conversation when it next runs. Avoid duplicate sends and summaries. |
 
 Run the [fictional acceptance checks](../CHECKS.md) after changing a route, a skill or a permission boundary. Include the negative case. For example, a successful PCS test should also establish that a same-named chat in another project receives nothing.

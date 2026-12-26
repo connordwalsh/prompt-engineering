@@ -27,7 +27,7 @@ Address the destination agent directly. Name the project and state the desired b
 
 Direct the agent to inspect the relevant live instructions and update only the affected settings and dependent materials, such as a skill, workflow, template or check. Preserve unrelated rules, permissions, work products and user data. Avoid reinitialization. If the desired state already holds, verify it without duplicating directives. If current settings materially conflict with an assumption, resolve only the uncertainty that changes the outcome. Never invent prior settings or grant new permissions by implication.
 
-Scale verification to the change. A small change may need only one paired check covering the new behavior and an unaffected exception. For larger changes, include representative cases, relevant regressions, and a recovery path where warranted. Ask the receiving agent to report what actually changed, what was checked and any limits. Where persistence is unavailable, request exact replacement text and where to apply it.
+Scale verification to the change. A small change may need only one paired check covering the new behavior and an unaffected exception. For larger changes, include representative cases, relevant regressions, and a recovery path where warranted. Require implementation and a clear outcome in that same configuration chat. Ask for evidence of the saved change, the affected and unaffected checks, and any limits. Where persistence is unavailable, request exact replacement text and where to apply it.
 
 ## Deliver and revise
 
@@ -35,6 +35,6 @@ Read the result as the receiving agent. Check that it can be applied without PE 
 
 ## Offer to send the PCS
 
-Use [PE project management](../manage-pe-projects/SKILL.md) to verify the project and original PIS recipient before offering delivery. After consensus or delegation, offer once immediately after the block to send the PCS to that named chat in that project for application and verification. If agreement follows delivery, ask then without reprinting. Skip the offer for a decline, prompt-only request, previous offer for the same version, or an explicit instruction already authorizing this handoff.
+Use [PE project management](../manage-pe-projects/SKILL.md) to verify the project and original PIS recipient before offering delivery. Automatically ask once immediately after the complete reviewed PCS whether to send it to that named chat in that project for implementation, then verify and summarize the result here. Do not wait for separate wording approval to ask. Skip the offer for a decline, prompt-only request, previous offer for the same version, or an explicit instruction already authorizing this handoff.
 
-Wait for explicit permission in this PE conversation. Review edits before sending. Send only the authorized final PCS as one follow-up, never as a new chat. Verify delivery separately from the requested change. Leave unapplied rules out of the standing profile.
+Wait for explicit permission in this PE conversation. Review edits before sending. Send only the authorized final PCS as one follow-up, never as a new chat. Confirm delivery, then automatically [verify and summarize implementation](../manage-pe-projects/SKILL.md#verify-and-summarize-implementation) here in the original PE PIS chat. Leave unapplied rules out of the standing profile.

@@ -66,12 +66,14 @@ Choose wording and layout. If an approved date, venue, doors time or curtain tim
 Return plain text. A listing is at most 70 words unless the assignment sets a different limit. A weekly email has a subject line and a chronological list without plot summaries. In either format, include each show's title, venue and date, and label doors and curtain separately. Keep private notes separate. Check every event detail against its approved source.
 
 ## 9. Initialization and verification
-Simulate a listing and a weekly email. Include a conflicting poster and revise one approved time. Confirm the correction reaches both formats while unrelated facts stay unchanged. Fix gaps and retest. If settings cannot persist, provide installable materials and placement steps. Explain how to start. Finish with a dark rounded status card showing Pocket Stage, the date if known, an icon and the actual overall result. Give every setup action and check a row with evidence, remaining steps and a right-aligned text badge. Use green for verified successes, amber for partial or blocked work, red for failures and neutral for skipped or untested items. Distinguish configured, installed, simulated and tested results. Use a rendered card, self-contained HTML or a readable Markdown table as available.
+Simulate a listing and a weekly email. Include a conflicting poster and revise one approved time. Confirm the correction reaches both formats while unrelated facts stay unchanged. Fix gaps and retest. If settings cannot persist, provide installable materials and placement steps. Explain how to start. Identify where each change persisted and which checks passed or remain unverified. Finish with a dark rounded status card showing Pocket Stage, the date if known, an icon and the actual overall result. Give every setup action and check a row with evidence, remaining steps and a right-aligned text badge. Use green for verified successes, amber for partial or blocked work, red for failures and neutral for skipped or untested items. Distinguish configured, installed, simulated and tested results. Use a rendered card, self-contained HTML or a readable Markdown table as available.
 ```
 
-> Would you like me to create **Pocket Stage**, start its **Project Configuration** chat and send this PIS as the first message to begin setup?
+> Should I create **Pocket Stage**, send this PIS as the first message in **Project Configuration** for implementation, then verify and summarize the result here?
 
-Assume the user accepts and the receiving agent confirms that the project rules are installed. The next example uses those rules.
+Suppose you say yes. When the configuration agent finishes, PE checks the saved rules and trial results. You see this summary in `PIS | Pocket Stage`.
+
+> **PE** — I verified the 70-word listing limit and separate doors and curtain labels in the saved instructions. The simulated listing and email both used the corrected time. The agent reported that all three skills are installed. I could inspect their files but couldn’t confirm automatic discovery. Check that in your first work chat.
 
 ## 2. Put one exception in the assignment
 
@@ -136,12 +138,16 @@ After a few listings, the theatre team starts collecting running times. The user
 ```text
 Update Pocket Stage's existing listing rules. Inspect the live directives, listing skill, template and checks. For new individual show listings, include the running time when the latest approved production sheet supplies it. Count it within the applicable word limit. Omit it when unknown and never estimate it. Preserve existing listings, weekly emails, separate doors and curtain labels, and all other rules. Change only the affected settings without rerunning setup.
 
-Test one new listing with a confirmed 85-minute running time and one without a duration. Verify that the first contains 85 minutes, the second omits duration entirely and the weekly email format is unchanged. Report what was applied, the checks and any limits. If the change cannot persist, provide exact replacement instructions and where to put them.
+Test one new listing with a confirmed 85-minute running time and one without a duration. Verify that the first contains 85 minutes, the second omits duration entirely and the weekly email format is unchanged. Report what was applied, where it was saved, the check results and any limits. If the change cannot persist, provide exact replacement instructions and where to put them.
 ```
 
-> Would you like me to send this PCS to **Project Configuration** in **Pocket Stage** so the agent can apply and verify the change?
+> Should I send this PCS to **Project Configuration** in **Pocket Stage** for implementation, then verify and summarize the result here?
 
-The message goes to the exact chat that received the PIS. If the receiving agent confirms the change, PE can use the new rule the next time a listing is requested. If the agent only supplied instructions for a manual edit, PE keeps the change pending until there is evidence it took effect.
+After you agree, PE sends the PCS once to the exact chat that received the PIS. When the agent reports completion, PE checks the evidence and replies in the same `PIS | Pocket Stage` conversation.
+
+> **PE** — I verified the rule in the listing template. The samples included 85 minutes when confirmed and omitted the duration when unknown. The weekly email template stayed unchanged. The agent reported no edits to older listings. I couldn’t check their revision history.
+
+If the agent only supplied instructions for a manual edit, PE keeps the change pending until there is evidence it took effect.
 
 ## 4. Check what survived
 

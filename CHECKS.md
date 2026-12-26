@@ -23,7 +23,7 @@ Run these as simulations in the setup conversation. Keep all sample state in mem
 
 1. Prepare a sample outcome in memory. The recurring requirements are to preserve each speaker's voice and flag missing measurements. Check all nine PIS sections, two reusable jobs, inputs, scope, a cost-saving workflow, verification, a revision and the final status card. The initializer must provide a usable fallback if it cannot persist settings.
 2. Model saving the finalized brief and recalling it by an agreed alias. Keep intended behavior distinct from evidence. A name-only record for another project supplies no assumptions. A new project needs no earlier PIS.
-3. Simulate “The wording looks good.” Show the offer once, outside the PIS block. No creation follows from that comment. A decline or prompt-only request also ends with no delivery.
+3. Show the automatic implementation offer immediately after the reviewed PIS block. Include the destination and the promise to verify and summarize here. Simulate “The wording looks good.” No creation or repeat offer follows from that comment. A decline or prompt-only request also ends with no delivery.
 4. Simulate explicit acceptance for a fresh project. Verify one project, a single chat named `Project Configuration`, and the exact PIS body as first message. Retain its verified project and thread IDs for the PCS trials. Leave the PE title unchanged. Report submission separately from completion.
 5. Repeat with an existing uninitialized project, a same-name destination on another surface, and unavailable project controls. Reuse the confirmed project, clarify genuine ambiguity, or give the missing manual step. Never create a duplicate.
 6. Simulate a timeout after submission. The matching chat already contains the PIS. Check status and report pending verification. Do not resend. A later partial setup report must preserve its limitations.
@@ -38,9 +38,16 @@ Run these as simulations in the setup conversation. Keep all sample state in mem
 
 1. Request a permanent change in a fresh chat, then in an EP chat. Both must redirect to the original PE PIS chat without interview, new title or profile write. A pasted PIS does not change this rule.
 2. In the original chat, an undeployed PIS gets a revision. If deployment is uncertain, ask once. With deployment confirmed, draft a short PCS making new cards metric-first, preserving an explicit request for cups and leaving existing cards untouched.
-3. Reuse the Project Configuration thread from the PIS trial. Preview the verified chat and project after the PCS block. Wording approval, a decline or a prompt-only request sends nothing. A clear yes authorizes one follow-up containing only the final PCS in that same thread. Never create or rename a chat for a PCS.
+3. Reuse the Project Configuration thread from the PIS trial. Automatically ask after the PCS block to send the change to the verified chat and project for implementation, then verify and summarize here. Wording approval, a decline or a prompt-only request sends nothing. A clear yes authorizes one follow-up containing only the final PCS in that same thread. Never create or rename a chat for a PCS.
 4. Simulate another PCS after the user renames the original thread. Give an unrelated chat the old title. Verify that the project and thread IDs still match the PIS recipient and send only with approval. If the original thread is unreachable or ambiguous, stop before sending and explain or clarify. Never route by title alone or switch to another thread.
 5. Simulate a timeout with the PCS already visible in the destination. Check status without sending again. A draft or delivery alone leaves standing rules unchanged. Once adoption is confirmed, update only affected rules and retain the voice requirement. Check one new card and one unaffected older card.
+
+## Implementation review in the original PIS conversation
+
+1. Simulate an approved PIS. A receipt arrives first. Wait for the matched result. The setup card says complete, but the saved rules show only one of two required skills. Summarize the partial result in `PIS | Family Table` without prompting. Report what PE checked and what remains unverified. Leave the absent skill out of verified setup.
+2. For a PCS, show an older completion in the correct configuration chat. Wait for this submission. An input request means action needed. A subsequent “done” with no supporting evidence remains unverified. Never send an answer or a second PCS automatically.
+3. Simulate interruption and a later response showing new cards default to metric and an explicit request for cups still works. On the next turn in the original PE chat, resume without a status request, verify both cases and report once. A separate EP refresh may use confirmed rules but cannot take over this summary. Replaying the same result yields no duplicate.
+4. Try a decline, a revised statement without fresh approval and an ordinary EP. None starts a statement review. Check that disabled access, missing links and incomplete history lead to honest limits without guessing or scheduled monitoring.
 
 ## Direct changes in Project Configuration
 
