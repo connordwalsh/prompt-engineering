@@ -37,12 +37,20 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "README installation prompt"):
             verify(self.root)
 
-    def test_install_prompt_includes_both_update_modes(self):
+    def test_install_request_stays_short_even_if_both_copies_change(self):
         for name in ("README.md", "INSTALL_PROMPT.txt"):
             path = self.root / name
             body = path.read_text(encoding="utf-8")
-            path.write_text(body.replace("schedule one hourly check", "offer a timer"),
-                            encoding="utf-8")
+            lead = "Install Prompt Engineering from"
+            path.write_text(body.replace(lead, "More steps.\n" + lead), encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "one-line request"):
+            verify(self.root)
+
+    def test_installer_includes_both_update_modes(self):
+        path = self.root / "INSTALL.md"
+        body = path.read_text(encoding="utf-8")
+        path.write_text(body.replace("schedule one hourly check", "offer a timer"),
+                        encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "both automatic update checks"):
             verify(self.root)
 

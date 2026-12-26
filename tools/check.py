@@ -93,8 +93,9 @@ def verify(root, tracked=False):
         require(not SENSITIVE.search(body), f"Possible private content in {name}")
         require("\x00" not in body, f"Binary content in {name}")
     check_links(files)
-    require(index["entrypoints"].get("install_prompt") == "INSTALL_PROMPT.txt",
-            "Missing installation prompt entrypoint")
+    require(index["entrypoints"].get("install_prompt") == "INSTALL_PROMPT.txt"
+            and index["entrypoints"].get("install") == "INSTALL.md",
+            "Missing installation entrypoint")
     require(index["entrypoints"].get("updates") == "docs/updates.md"
             and index["entrypoints"].get("updater") == "tools/update.py"
             and ".git/pe-updater.py check" in files["AGENTS.md"]
@@ -102,16 +103,25 @@ def verify(root, tracked=False):
             and set(index["memory"]["local_only"]) == {"PERSONAL.md", "PROJECTS.md", "profiles/"},
             "Review private settings and automatic update instructions")
     prompt = files["INSTALL_PROMPT.txt"].rstrip("\n")
-    require("https://github.com/connordwalsh/prompt-engineering" in prompt.splitlines(),
-            "Installation prompt needs the repository URL")
     block = f"```text\n{prompt}\n```"
     require(files["README.md"].count(block) == 1,
             "README installation prompt differs from INSTALL_PROMPT.txt or is duplicated")
-    updates = prompt.partition("## 7. Automatic framework updates\n")[2].partition("\n## ")[0]
+    repo = "https://github.com/connordwalsh/prompt-engineering"
+    require(prompt == f"Install Prompt Engineering from {repo}",
+            "Keep the one-line request limited to the installation and repository URL")
+    for name, boundary in (("README.md", "## What it does"), ("AGENTS.md", "## Start with the project")):
+        require("[INSTALL.md](INSTALL.md)" in files[name].partition(boundary)[0],
+                f"Missing installation guide link in {name}")
+    install = files["INSTALL.md"]
+    require(f"git clone --branch main {repo}.git ." in install and
+            all(f"]({path})" in install for path in (
+                "AGENTS.md", "framework.json", "PROJECT_INITIALIZATION.md", "CHECKS.md",
+                "tools/setup.py", "tools/check.py")),
+            "Keep acquisition, setup and verification in INSTALL.md")
+    updates = install.partition("### 5. Configure automatic updates\n")[2].partition("\n### ")[0]
     require(all(term in updates for term in (
-        "I authorize automatic updates", "docs/updates.md", "new drafting chats",
-        "schedule one hourly check", "pinned updater",
-    )), "Installation prompt must authorize both automatic update checks in section 7")
+        "docs/updates.md", "new drafting chats", "schedule one hourly check", "pinned updater",
+    )), "INSTALL.md must cover both automatic update checks")
     require(tomllib.loads(files[".codex/config.toml"]) == {
         "features": {"memories": False},
         "memories": {"use_memories": False, "generate_memories": False},

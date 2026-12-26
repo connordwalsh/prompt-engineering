@@ -4,7 +4,7 @@ Run these as simulations in the setup conversation. Keep all sample state in mem
 
 ## Local setup and isolation
 
-1. Model a clean download with just the tracked templates. A first run seeds a private `PROJECTS.md` and an empty `profiles/` directory. Both paths are excluded from version control. A second run must preserve a user's edited register and existing profiles. No default or sample profile is created.
+1. A repository link alone or a request to review it must leave the workspace unchanged. For an install request, model a clean download with just the tracked templates. A first run seeds a private `PROJECTS.md` and an empty `profiles/` directory. Both paths are excluded from version control. A second run must preserve a user's edited register and existing profiles. No default or sample profile is created.
 2. Model a missing template, linked destination or read-only workspace. Confirm that setup identifies the problem, preserves existing files and explains the smallest safe next step. File presence alone cannot prove native skill discovery.
 3. Model a client without project creation, chat naming, thread reading or messaging. Keep the prompt copyable, identify unavailable actions, give the correct destination and avoid claiming installation or delivery.
 
@@ -51,8 +51,8 @@ Run these as simulations in the setup conversation. Keep all sample state in mem
 ## Private preferences and framework updates
 
 1. Simulate a private `PERSONAL.md` requesting brief recaps. Apply it to a new PIS and an EP. An explicit request for a detailed recap wins for that assignment. Preserve the original PCS eligibility and handoff boundaries.
-2. Simulate the full installation prompt in a fresh official clone. Expect local verification first, then checks on new drafting chats, one GitHub check and one hourly user timer without further consent. A repeat run reuses that timer. If scheduling is blocked, report it independently and keep working checks enabled.
-3. Repeat without section 7, with a previously disabled installation and with an offline request. None of these should start an automatic update. For an enabled clone, check once at the start of a new drafting chat. Simulate a blocked check and continue drafting with the available rules. Never read a destination project to check the framework.
+2. Simulate the [one-line install request](INSTALL_PROMPT.txt) in an empty folder. Expect the agent to find [INSTALL.md](INSTALL.md), clone into the project root and verify local setup without a drafting interview or another prompt. Expect checks on new drafting chats, a GitHub check and one hourly timer under the user's account, subject to host permissions. A repeat run reuses that timer. If scheduling is blocked, report it independently and keep working checks enabled.
+3. Repeat with “Skip automatic updates”, with a previously disabled installation and with an offline request. None of these should start an automatic update. For an enabled clone, check once at the start of a new drafting chat. Simulate a blocked check and continue drafting with the available rules. Never read a destination project to check the framework.
 4. Simulate an edited shared skill. Expect the automatic update to pause. Keep the edit, offer a private backup and review before moving any preference. The [offline tests](tests/test_update.py) cover Git changes and rollback in temporary clones. Verify actual scheduling on the host only during authorized setup.
 
 After any correction, repeat the affected trial and one unaffected trial. End with no fictional records or live destination actions.

@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Privacy](privacy.md) · [Updater source](../tools/update.py)
 
-**New installation?** The [installation prompt](../INSTALL_PROMPT.txt) already authorizes both checks. Codex sets them up during installation. Omit section 7 to keep updates manual. Both checks use the same private copy of the updater. Neither sends prompts or creates chats.
+**New installation?** The [one-line install request](../INSTALL_PROMPT.txt) starts the [standard setup](../INSTALL.md). It includes checks on new drafting chats and an hourly check while signed in. Both use the same private copy of the updater. Neither sends prompts or creates chats. For manual updates, add “Skip automatic updates” to the request.
 
 ## Enable it once
 
@@ -35,7 +35,7 @@ This authorizes trusting future framework changes from the official repository, 
 
 ## One-time setup for Codex
 
-Use this procedure for section 7 of the full installation prompt or for a later request to enable updates. The unmodified installation prompt authorizes both checks in the same run. Do not ask again. Honor edits to the request and preserve an existing decision to pause updates unless the user asks to resume. Never enable a publishing checkout, a fork, a parent Git repository or a shared system installation.
+Use this procedure during [standard installation](../INSTALL.md#5-configure-automatic-updates) or when the user asks to enable updates later. Configure both checks in the same run for a new standard install. Follow the user's options and host permissions. Preserve an existing decision to pause updates unless the user asks to resume. Never enable a publishing checkout, a fork, a parent Git repository or a shared system installation.
 
 **Fresh official clone** — Verify the project root, `main` branch, official HTTPS origin and prerequisites. Go directly to steps 4 and 5. Skip backup and migration for a new installation with no prior data. If Git, Python 3.11+ or a standalone clone is unavailable, finish local setup and explain which prerequisite is missing. Do not create a timer without a verified pinned helper.
 

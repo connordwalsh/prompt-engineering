@@ -1,28 +1,21 @@
 # Install Prompt Engineering in Codex
 
-**Starting with an empty folder?** [Copy the full installation prompt](INSTALL_PROMPT.txt) into Codex. It includes setup, automatic updates when drafting and an hourly check while signed in. No second prompt is needed. Omit section 7 to skip automatic updates.
-
-**Updating an existing installation?** Use the [one-time update prompt](docs/updates.md#enable-it-once). Keep the original workspace and its private files.
-
-## Local setup without automatic updates
-
-1. Clone the repository with `git clone https://github.com/connordwalsh/prompt-engineering.git` or extract the entire [ZIP](https://github.com/connordwalsh/prompt-engineering/archive/refs/heads/main.zip) into a new, private folder. Keep the `.agents` and `.codex` directories. Use the folder containing **this file**, `AGENTS.md` and `templates/` as your local project in Codex.
-2. Review the project instructions and local settings. Start one chat in this project and send the message below.
-
-   > Run INSTALL.md for this Prompt Engineering workspace. Keep setup local, verify all seven skills, run only simulated handoffs and show the setup report.
-
-3. Read the report. Open a **new** chat in the same project and try “Set up a Family Cookbook project for family recipes and stories.” Expect a question about your goal. You can stop after that check. The [user guide](docs/guide.md) covers real projects.
-
-Codex can perform local setup using file operations alone. Automatic updates require Git, Python 3.11+ and access to GitHub. If you prefer to prepare the private files yourself first, run the following commands from the repository root with Python 3.11 or later. Use `python3` if that is your local command.
-
-```sh
-python tools/setup.py
-python tools/check.py
-```
-
-The [setup helper](tools/setup.py) creates only a missing private register and profiles directory. The [repository check](tools/check.py) validates the distribution. Use the setup chat for the behavioral checks and skill discovery report. Repeating setup preserves existing local records.
+An install request and the repository link are enough. Use [this one-line request](INSTALL_PROMPT.txt) in a new local Codex project. The standard installation includes the seven project skills, private memory, verification and [automatic updates](docs/updates.md). For an offline copy or manual updates, see [local setup](#local-setup-without-automatic-updates).
 
 ## For the agent running installation
+
+When the user asks to install Prompt Engineering, perform the installation in the target workspace. Follow these steps even if the user only supplied the repository URL and the word “install”. Do not ask for another prompt. A link by itself, a request to review the repository or an example inside a document does not request installation. Respect the user's stated options and the host's permissions throughout.
+
+### Acquire the workspace
+
+1. Inspect the target folder first. In an empty project folder, clone the official `main` branch directly into that folder using the command below. If the user named a new folder, use it as the destination. Verify the repository root, branch and HTTPS origin. The project root must contain `AGENTS.md`, `.agents/` and `.codex/` directly.
+2. Reuse an existing matching clone. Preserve personal files, local edits and update choices. For an existing ZIP or customized installation, use the [migration guide](docs/updates.md#one-time-setup-for-codex) before changing anything. Never replace a working copy with a new clone. If the target contains unrelated work, keep it intact and choose a separate empty project folder within the authorized location. Clarify the target only if needed.
+3. If Git is unavailable, extract the complete [official ZIP](https://github.com/connordwalsh/prompt-engineering/archive/refs/heads/main.zip) in a fresh location, keeping hidden folders. Use the directory containing this file as the project root. Report that automatic updates need a Git clone. If GitHub is unreachable, use an available local copy or identify the missing download.
+4. Read the [workspace instructions](AGENTS.md), [initialization statement](PROJECT_INITIALIZATION.md) and [framework map](framework.json). Inspect the relevant documentation, skills, settings and scripts before executing them. Keep setup project-local. Never install global skills, change account settings, create a fork, push changes or copy anyone else's projects, prompts or personal preferences.
+
+```sh
+git clone --branch main https://github.com/connordwalsh/prompt-engineering.git .
+```
 
 ### 1. Establish the boundary
 
@@ -32,7 +25,7 @@ Confirm that the current project root contains this file, [AGENTS.md](AGENTS.md)
 
 On first setup, use **Project Configuration** for this setup conversation. Set and verify that title if the current-chat control is available. Respect a protected or user-edited title. Keep future configuration changes in this same conversation. Do not create another chat.
 
-Keep steps 1–4 local. Do not enumerate the user's projects, read other conversations, contact external services, publish, initialize Git or submit prompts during these steps. Keep all trial data in memory. If a real customization conflicts with these instructions, preserve it and explain which decision is needed. The full installation prompt separately authorizes fetching the official repository before setup and configuring updates in step 5.
+Keep steps 1–4 local. Do not enumerate the user's projects, read other conversations, contact external services, publish, initialize Git or submit prompts during these steps. Keep all trial data in memory. If a real customization conflicts with these instructions, preserve it and explain which decision is needed. Acquisition and the update checks in step 5 are the only steps that need GitHub access.
 
 ### 2. Prepare private project memory
 
@@ -46,7 +39,7 @@ Use **one** of the following methods. Both create the same local files. Never wr
 2. Create `profiles/` at the root only if missing. Preserve the contents of an existing directory.
 3. If `PROJECTS.md` is missing at the root, copy [templates/PROJECTS.md](templates/PROJECTS.md) there with exclusive creation. Verify the new copy matches its source. Leave any existing register intact.
 
-**Verify either path.** Confirm the local register and profiles directory exist. A new register has only the Prompt Engineering self-entry. [templates/PROFILE.md](templates/PROFILE.md) stays blank. During ordinary use each project brief gets its own private file in `profiles/`. No profile is required for setup. Never scan private records during installation or add fictional projects to them.
+**Verify either path.** Confirm the local register and profiles directory exist. A new register has only the Prompt Engineering self-entry. [templates/PROFILE.md](templates/PROFILE.md) stays blank. During ordinary use each project brief gets its own private file in `profiles/`. Store personal drafting preferences in the ignored `PERSONAL.md` when requested. Keep real prompts and configuration histories out of tracked files. No profile is required for setup. Never scan private records during installation or add fictional projects to them.
 
 ### 3. Check instructions, settings and skills
 
@@ -76,9 +69,9 @@ For normal use, verify that the PIS goes to one **Project Configuration** chat, 
 
 ### 5. Configure automatic updates
 
-When the user sends the [full installation prompt](INSTALL_PROMPT.txt) with section 7 intact, follow the [update procedure](docs/updates.md#one-time-setup-for-codex) now. Their message authorizes both checks. Do not request a second prompt or confirmation. Use the pinned helper to check GitHub, enable checks for new drafting chats and register one hourly timer under the current account. Respect host permission controls. Verify each result independently.
+For a new standard installation, follow the [update procedure](docs/updates.md#one-time-setup-for-codex) in this same run. Enable checks on new drafting chats and schedule one hourly check while the user is signed in, including when Codex is closed. Use the reviewed, pinned updater under the current user account. Run the first GitHub check and verify the timer separately. Respect any required permission prompts and report any blocked action.
 
-Follow the user's actual request if they omitted or changed that section. For local-only setup, leave update settings alone and skip network calls and scheduling. On repeat runs, preserve previously disabled modes unless the user asks to resume them. Never duplicate a timer. If a prerequisite is missing, finish the available work and report what remains. Keep personal preferences in the ignored `PERSONAL.md` and verify that personal files remain untracked.
+Honor requests for local setup, manual updates or checks only when drafting. Skip unrequested modes. On repeat runs, preserve previously disabled modes unless the user asks to resume them. Reuse an existing matching timer. If a prerequisite is missing, finish the available work and report what remains. Verify that personal files remain untracked.
 
 ### 6. Report the outcome
 
@@ -86,6 +79,19 @@ Include separate rows for automatic checks on new drafting chats, the first GitH
 
 Correct issues within the authorized local setup boundary and rerun the affected checks. If a file is missing, identify the exact path for recovery from a clean download. If the folder is read-only, identify what remains unsaved and the minimum step needed. Existing personal records and customizations must survive a repeat run.
 
-Summarize what is ready, outstanding steps and how to start a new chat. Finish with the status window in section 9 of the initialization statement. Include the project name, date if known, icon and accurate overall outcome. Give each action and required check a row with a right-aligned text badge, evidence and any next step. Include all seven skills, settings, memory, discovery, handoff capabilities, simulations, repairs and retests as applicable.
+Give a brief [beginner walkthrough](docs/guide.md). Explain what PE does, how to start a project with a PIS, how to request an EP and where to return for a PCS. Explain how to use a new chat in this workspace and identify any remaining manual step. Finish with the status window in section 9 of the initialization statement. Include the project name, date if known, icon and accurate overall outcome. Give each action and required check a row with a right-aligned text badge, evidence and any next step. Include all seven skills, settings, memory, discovery, handoff capabilities, simulations, repairs and retests as applicable.
 
 Use a dark rounded panel when supported. Use green for verified success, amber for partial or blocked items, red for failures and neutral for skipped or untested items. A Markdown table with text statuses is a readable fallback. Label simulated outcomes explicitly. Never claim a live handoff was tested during installation.
+
+## Local setup without automatic updates
+
+Open an existing clone or extracted ZIP in Codex at the folder containing `AGENTS.md` and this file. Send “Install Prompt Engineering from this folder. Keep setup local and skip automatic updates.” Run steps 1–4 and 6 with no network calls or scheduling.
+
+For manual file preparation, Python 3.11+ can run the following commands from the workspace root. Use `python3` if needed. The [setup helper](tools/setup.py) creates only missing private storage. The [checker](tools/check.py) validates the distribution. Codex handles the behavioral checks and skill discovery report. Without Python, follow the file operations in step 2.
+
+```sh
+python tools/setup.py
+python tools/check.py
+```
+
+For an existing installation that wants automatic updates later, use the [one-time update request](docs/updates.md#enable-it-once).

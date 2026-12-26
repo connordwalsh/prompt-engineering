@@ -25,7 +25,7 @@ The repository's own `PROJECT_INITIALIZATION.md` explains how PE is set up. Keep
 
 **During setup**, use the files in this checkout and the fictional cases in the checks. Installation requires no scan of your projects or live trial deliveries. Repeating setup should preserve existing local records.
 
-**The [full installation prompt](../INSTALL_PROMPT.txt) includes [automatic updates](updates.md).** Section 7 authorizes checks when drafting and an hourly timer under your account. Omit that section for a manual installation. The pinned helper contacts GitHub for the official check result and public Git history. It never pushes local work or scans project profiles. A timer checks only the framework. It has no role in reading the configuration chats of other projects.
+**[Standard installation](../INSTALL.md) includes [automatic updates](updates.md).** Codex enables checks on new drafting chats and sets up an hourly timer under your account. Add “Skip automatic updates” to your request to keep updates manual. The pinned helper contacts GitHub for the official check result and public Git history. It never pushes local work or scans project profiles. A timer checks only the framework. It has no role in reading the configuration chats of other projects.
 
 **During drafting**, prompts stay in the conversation unless you request a file or approve delivery. PE can title the drafting chat, maintain the local register and save a concise project brief. It may consult available project listings when resolving an unknown project, refreshing the register or preparing a delivery. It should read only the profile belonging to the selected project. If two projects share a name, verify the destination before using its defaults.
 

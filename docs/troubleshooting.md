@@ -4,7 +4,7 @@
 
 ## The first reply asks what I want to draft
 
-Check that you opened the folder with [AGENTS.md](../AGENTS.md), [INSTALL.md](../INSTALL.md) and `.agents/skills/`. A ZIP may extract into a wrapper folder. Send the complete installation request from the [quick start](../README.md). If a client has already started the interview, tell it that you want to run local setup.
+Check that you opened the folder with [AGENTS.md](../AGENTS.md), [INSTALL.md](../INSTALL.md) and `.agents/skills/`. A ZIP may extract into a wrapper folder. A [one-line install request](../INSTALL_PROMPT.txt) should start setup directly. If an interview has already started in a downloaded copy, ask Codex to follow [INSTALL.md](../INSTALL.md) in this folder.
 
 ## Skills are on disk but missing from the session
 
