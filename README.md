@@ -1,5 +1,7 @@
 # Prompt Engineering for Codex
 
+[![Check workspace](https://github.com/connordwalsh/prompt-engineering/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/connordwalsh/prompt-engineering/actions/workflows/check.yml)
+
 **Turn a rough idea into a project your next chat can actually use.**
 
 [Download ZIP](https://github.com/connordwalsh/prompt-engineering/archive/refs/heads/main.zip) · [Install](INSTALL.md) · [Worked example](docs/examples.md) · [Agent map](framework.json) · [MIT license](LICENSE)
@@ -56,6 +58,8 @@ This is a Codex workspace with instructions, seven project skills and optional P
 **Keep personal work private.** The register and project profiles are excluded from Git. A normal installation never pushes your prompts or files to this repository. A chat is still processed by your Codex environment. Review [what stays in your workspace](docs/privacy.md) before sharing a customized copy.
 
 ## Explore the repository
+
+If you are evaluating the project, the [Pocket Stage example](docs/examples.md) shows the user experience. The [routing diagram](docs/architecture.md#route-selection) explains how the agent decides what to do. The [automated checks](https://github.com/connordwalsh/prompt-engineering/actions/workflows/check.yml) exercise installation, repeat runs and distribution boundaries. [Behavioral trials](CHECKS.md) cover decisions that require an agent.
 
 | I want to… | Start here |
 | --- | --- |
