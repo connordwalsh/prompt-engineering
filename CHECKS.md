@@ -51,7 +51,8 @@ Run these as simulations in the setup conversation. Keep all sample state in mem
 ## Private preferences and framework updates
 
 1. Simulate a private `PERSONAL.md` requesting brief recaps. Apply it to a new PIS and an EP. An explicit request for a detailed recap wins for that assignment. Preserve the original PCS eligibility and handoff boundaries.
-2. Simulate a fresh install, a disabled installation and an offline request. None starts an update. For an opted-in clone, check once at the start of a new drafting chat. Simulate a blocked check and continue drafting with the available rules. Never read a destination project to check the framework.
-3. Simulate an edited shared skill. Expect the automatic update to pause. Keep the edit, offer a private backup and review before moving any preference. The [offline tests](tests/test_update.py) cover Git changes and rollback in temporary clones. Actual scheduling requires separate consent and host verification.
+2. Simulate the full installation prompt in a fresh official clone. Expect local verification first, then checks on new drafting chats, one GitHub check and one hourly user timer without further consent. A repeat run reuses that timer. If scheduling is blocked, report it independently and keep working checks enabled.
+3. Repeat without section 7, with a previously disabled installation and with an offline request. None of these should start an automatic update. For an enabled clone, check once at the start of a new drafting chat. Simulate a blocked check and continue drafting with the available rules. Never read a destination project to check the framework.
+4. Simulate an edited shared skill. Expect the automatic update to pause. Keep the edit, offer a private backup and review before moving any preference. The [offline tests](tests/test_update.py) cover Git changes and rollback in temporary clones. Verify actual scheduling on the host only during authorized setup.
 
 After any correction, repeat the affected trial and one unaffected trial. End with no fictional records or live destination actions.

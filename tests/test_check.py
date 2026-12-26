@@ -37,6 +37,15 @@ class ReleaseTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "README installation prompt"):
             verify(self.root)
 
+    def test_install_prompt_includes_both_update_modes(self):
+        for name in ("README.md", "INSTALL_PROMPT.txt"):
+            path = self.root / name
+            body = path.read_text(encoding="utf-8")
+            path.write_text(body.replace("schedule one hourly check", "offer a timer"),
+                            encoding="utf-8")
+        with self.assertRaisesRegex(ValueError, "both automatic update checks"):
+            verify(self.root)
+
     def test_pcs_must_continue(self):
         self.index["routes"]["PCS"]["starts_new_draft"] = True
         self.save()

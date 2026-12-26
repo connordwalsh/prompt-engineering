@@ -100,13 +100,18 @@ def verify(root, tracked=False):
             and ".git/pe-updater.py check" in files["AGENTS.md"]
             and "PERSONAL.md" in files["AGENTS.md"]
             and set(index["memory"]["local_only"]) == {"PERSONAL.md", "PROJECTS.md", "profiles/"},
-            "Review private settings and opt-in update instructions")
+            "Review private settings and automatic update instructions")
     prompt = files["INSTALL_PROMPT.txt"].rstrip("\n")
     require("https://github.com/connordwalsh/prompt-engineering" in prompt.splitlines(),
             "Installation prompt needs the repository URL")
     block = f"```text\n{prompt}\n```"
     require(files["README.md"].count(block) == 1,
             "README installation prompt differs from INSTALL_PROMPT.txt or is duplicated")
+    updates = prompt.partition("## 7. Automatic framework updates\n")[2].partition("\n## ")[0]
+    require(all(term in updates for term in (
+        "I authorize automatic updates", "docs/updates.md", "new drafting chats",
+        "schedule one hourly check", "pinned updater",
+    )), "Installation prompt must authorize both automatic update checks in section 7")
     require(tomllib.loads(files[".codex/config.toml"]) == {
         "features": {"memories": False},
         "memories": {"use_memories": False, "generate_memories": False},

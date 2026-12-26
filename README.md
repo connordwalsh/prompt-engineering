@@ -6,7 +6,9 @@
 
 **[Open the installation prompt](INSTALL_PROMPT.txt)** · [Plain text](https://raw.githubusercontent.com/connordwalsh/prompt-engineering/main/INSTALL_PROMPT.txt) · [Download ZIP](https://github.com/connordwalsh/prompt-engineering/archive/refs/heads/main.zip) · [Worked example](docs/examples.md) · [Agent map](framework.json)
 
-**Already installed? [Enable automatic updates](docs/updates.md#enable-it-once)** with a one-time prompt. Keep your private preferences and project memory. Choose checks when you start drafting or add an hourly check while signed in.
+**One prompt installs PE and enables automatic updates.** Codex checks for tested releases when you start a drafting chat and sets up an hourly check while you’re signed in. Updates require Git, Python 3.11+ and GitHub access. Your computer may ask for scheduling permission.
+
+For manual updates, omit section 7 before sending. [Already installed? Enable updates here.](docs/updates.md#enable-it-once)
 
 ## Install with Codex
 
@@ -32,7 +34,7 @@ Understand the framework's architecture and intended behavior before making chan
 
 ## 2. Local installation
 
-Establish the complete framework within this local Codex project, preferably using Git to clone the repository so that future upstream updates remain available.
+Use a standalone Git clone of the official main branch in this local Codex project so it can receive updates. Reuse an existing matching clone.
 
 If Git is unavailable, download and extract the repository through another supported method.
 
@@ -92,8 +94,6 @@ Do not publish anything, push changes to the original GitHub repository, create 
 
 Preserve the ability to receive future framework updates without losing my personal configuration or project memory. Keep individual drafting preferences in an ignored PERSONAL.md. Never overwrite an existing register, profile or customization.
 
-After local verification, offer the optional updates in docs/updates.md. Explain checks on new drafting chats and the optional hourly timer. Leave both off unless I opt in. If I do, follow the setup guide and verify the modes I chose.
-
 ## 6. Verification
 
 Execute the repository's supplied validation utilities and behavioral acceptance checks wherever supported.
@@ -116,7 +116,13 @@ Correct identified deficiencies and repeat affected tests.
 
 Distinguish between files being present, instructions being configured, native skills being discovered, simulated behavior passing, and features being operationally verified. Never claim that an unavailable or untested capability has been successfully installed.
 
-## 7. Completion report
+## 7. Automatic framework updates
+
+I authorize automatic updates from the official repository above. After local verification, follow docs/updates.md now as part of this installation. Enable checks at the start of new drafting chats and schedule one hourly check while I am signed in, even when Codex is closed. Use only my user account and the reviewed, pinned updater. Do not ask me to opt in again.
+
+Verify the initial GitHub check, automatic checks and the hourly timer separately. Reuse a matching timer on repeat setup. Never overwrite local edits or publish my work. If any part is unavailable, keep the working parts enabled, finish setup and report the specific limitation and smallest remaining step.
+
+## 8. Completion report
 
 Conclude with the visual initialization status window specified by the framework.
 
@@ -128,7 +134,7 @@ Afterward, give me a brief beginner-friendly explanation of:
 - How to begin my first project.
 - How to create an Engineered Prompt.
 - How to modify an existing project's configuration.
-- How to receive future updates from the original GitHub repository.
+- Which update checks are active and how to pause them or roll back.
 
 If any installation step requires my intervention, complete all independent work first and provide the smallest remaining manual step.
 
@@ -172,7 +178,7 @@ This is a Codex workspace with instructions, seven project skills and optional P
 | Capability | How it works |
 | --- | --- |
 | Guided discovery and review | Instructions and skill files guide the agent. No separate prompt service or API key is required by this repository. |
-| [Optional updates](docs/updates.md) | A clean Git clone can follow tested changes on the official main branch. Local edits pause the update. Personal preferences in `PERSONAL.md` stay private. |
+| [Automatic updates](docs/updates.md) | A clean Git clone can follow tested changes on the official main branch. Local edits pause the update. Personal preferences in `PERSONAL.md` stay private. |
 | Project memory | Setup creates a local register and profiles. Before an EP or eligible PCS, PE checks the linked configuration chat for confirmed changes when access permits. |
 | Chat naming and delivery | Availability depends on the client and permissions. A manual handoff always remains available. |
 | Verification | The installer reports file checks, skill discovery and simulated outcomes separately. Run [the checks](CHECKS.md) after changes. |

@@ -1,10 +1,10 @@
 # Install Prompt Engineering in Codex
 
-**Starting with an empty folder?** [Copy the full installation prompt](INSTALL_PROMPT.txt) into Codex to have it fetch this repository and run setup. Once you have the files, use the instructions below.
+**Starting with an empty folder?** [Copy the full installation prompt](INSTALL_PROMPT.txt) into Codex. It includes setup, automatic updates when drafting and an hourly check while signed in. No second prompt is needed. Omit section 7 to skip automatic updates.
 
 **Updating an existing installation?** Use the [one-time update prompt](docs/updates.md#enable-it-once). Keep the original workspace and its private files.
 
-## For the person opening this folder
+## Local setup without automatic updates
 
 1. Clone the repository with `git clone https://github.com/connordwalsh/prompt-engineering.git` or extract the entire [ZIP](https://github.com/connordwalsh/prompt-engineering/archive/refs/heads/main.zip) into a new, private folder. Keep the `.agents` and `.codex` directories. Use the folder containing **this file**, `AGENTS.md` and `templates/` as your local project in Codex.
 2. Review the project instructions and local settings. Start one chat in this project and send the message below.
@@ -13,7 +13,7 @@
 
 3. Read the report. Open a **new** chat in the same project and try “Set up a Family Cookbook project for family recipes and stories.” Expect a question about your goal. You can stop after that check. The [user guide](docs/guide.md) covers real projects.
 
-Codex can perform setup using local file operations. Python is optional. If you prefer to prepare the private files yourself first, run the following commands from the repository root with Python 3.11 or later. Use `python3` if that is your local command.
+Codex can perform local setup using file operations alone. Automatic updates require Git, Python 3.11+ and access to GitHub. If you prefer to prepare the private files yourself first, run the following commands from the repository root with Python 3.11 or later. Use `python3` if that is your local command.
 
 ```sh
 python tools/setup.py
@@ -32,7 +32,7 @@ Confirm that the current project root contains this file, [AGENTS.md](AGENTS.md)
 
 On first setup, use **Project Configuration** for this setup conversation. Set and verify that title if the current-chat control is available. Respect a protected or user-edited title. Keep future configuration changes in this same conversation. Do not create another chat.
 
-Setup is local. Do not enumerate the user's projects, read other conversations, contact external services, publish, initialize Git or submit prompts. No handoff needs live testing. Keep all trial data in memory. If a real customization conflicts with these instructions, preserve it and explain which decision is needed.
+Keep steps 1–4 local. Do not enumerate the user's projects, read other conversations, contact external services, publish, initialize Git or submit prompts during these steps. Keep all trial data in memory. If a real customization conflicts with these instructions, preserve it and explain which decision is needed. The full installation prompt separately authorizes fetching the official repository before setup and configuring updates in step 5.
 
 ### 2. Prepare private project memory
 
@@ -74,9 +74,15 @@ Run [CHECKS.md](CHECKS.md) with its fictional scenarios. Compare each simulated 
 
 For normal use, verify that the PIS goes to one **Project Configuration** chat, every PCS continues that exact thread and each EP starts a separate assignment. An offer goes outside the copyable prompt. Only clear approval of sending the final version to the specified destination authorizes a handoff. A missing capability calls for an honest status and the smallest manual step. An uncertain submission needs verification before a retry.
 
-### 5. Report the outcome
+### 5. Configure automatic updates
 
-Offer [optional framework updates](docs/updates.md) after completing local verification. Explain that a Git clone can check on new drafting chats and optionally through an hourly user timer. Ask once whether the user wants either mode, unless they have already chosen. Leave both off by default. Enabling updates is a separate maintenance action requiring explicit consent. Keep local PE preferences in an ignored `PERSONAL.md` when requested. Verify that personal files remain untracked.
+When the user sends the [full installation prompt](INSTALL_PROMPT.txt) with section 7 intact, follow the [update procedure](docs/updates.md#one-time-setup-for-codex) now. Their message authorizes both checks. Do not request a second prompt or confirmation. Use the pinned helper to check GitHub, enable checks for new drafting chats and register one hourly timer under the current account. Respect host permission controls. Verify each result independently.
+
+Follow the user's actual request if they omitted or changed that section. For local-only setup, leave update settings alone and skip network calls and scheduling. On repeat runs, preserve previously disabled modes unless the user asks to resume them. Never duplicate a timer. If a prerequisite is missing, finish the available work and report what remains. Keep personal preferences in the ignored `PERSONAL.md` and verify that personal files remain untracked.
+
+### 6. Report the outcome
+
+Include separate rows for automatic checks on new drafting chats, the first GitHub check and the hourly timer. Report the installed revision, next scheduled run if known and how to [pause or roll back](docs/updates.md#controls-and-recovery).
 
 Correct issues within the authorized local setup boundary and rerun the affected checks. If a file is missing, identify the exact path for recovery from a clean download. If the folder is read-only, identify what remains unsaved and the minimum step needed. Existing personal records and customizations must survive a repeat run.
 

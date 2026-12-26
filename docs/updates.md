@@ -2,11 +2,11 @@
 
 [Home](../README.md) · [Privacy](privacy.md) · [Updater source](../tools/update.py)
 
-Updates are optional. After you opt in, Prompt Engineering checks for new versions when you start a drafting chat. You can also have your computer check hourly while signed in, even with Codex closed. Both use the same private copy of the updater. Neither sends prompts or creates chats.
+**New installation?** The [installation prompt](../INSTALL_PROMPT.txt) already authorizes both checks. Codex sets them up during installation. Omit section 7 to keep updates manual. Both checks use the same private copy of the updater. Neither sends prompts or creates chats.
 
 ## Enable it once
 
-Paste this into **Project Configuration** in your local Prompt Engineering workspace. For checks only when you use Codex, remove the words “and an hourly check while I am signed in” before sending.
+**For existing installations only**, paste this into **Project Configuration** in your local Prompt Engineering workspace. For checks only when you use Codex, remove the words “and an hourly check while I am signed in” before sending.
 
 ```text
 Enable automatic updates for my existing Prompt Engineering installation from
@@ -35,13 +35,15 @@ This authorizes trusting future framework changes from the official repository, 
 
 ## One-time setup for Codex
 
-Treat the request above as maintenance. Only enable the modes the user authorized. During normal installation, offer these options and wait for consent. Do not enable a publishing checkout, a fork, a parent Git repository or a shared system installation.
+Use this procedure for section 7 of the full installation prompt or for a later request to enable updates. The unmodified installation prompt authorizes both checks in the same run. Do not ask again. Honor edits to the request and preserve an existing decision to pause updates unless the user asks to resume. Never enable a publishing checkout, a fork, a parent Git repository or a shared system installation.
+
+**Fresh official clone** — Verify the project root, `main` branch, official HTTPS origin and prerequisites. Go directly to steps 4 and 5. Skip backup and migration for a new installation with no prior data. If Git, Python 3.11+ or a standalone clone is unavailable, finish local setup and explain which prerequisite is missing. Do not create a timer without a verified pinned helper.
 
 1. Identify the actual workspace, Git root, branch, current revision and `origin`. Back up the existing workspace privately outside the clone, preserving hidden files. Verify the backup before migration. Never send it elsewhere. Check for links and stop before copying through any link or junction. Keep unrelated local files intact.
 2. **An existing official clone without this tool** can upgrade in place. Clone the official HTTPS URL into a separate temporary folder, read its current guide and inspect its updater. From that clean folder run `python -I -B tools/update.py now --root "<existing clone>"`. Supply the real absolute path. This checks the original checkout and performs one guarded update. If it stops, resolve the reason before enabling automatic checks. Do not substitute a blind pull.
 3. **A ZIP, old starter kit or customized copy** needs migration. Keep the original intact. Prepare a separate private official clone. Compare the original rules, settings, custom skills and templates with their known baseline. Preserve unknown differences as local work. Transfer only verified private files into unused paths. Preserve `PROJECTS.md`, `profiles/`, `PERSONAL.md` and other personal files byte for byte. Never seed empty memory over existing records. Verify the copies, their relative links and Git exclusions. Reconcile local rules as described below. Check that the original conversations will remain accessible. A profile cannot recreate a chat. Get approval before switching folders or making a choice that affects a customization.
-4. **In the target clone**, check that `git status --short` has no tracked edits and `git ls-files -- PERSONAL.md PROJECTS.md profiles/` prints nothing. Inspect the helper, verify the official origin and run the commands below. Confirm the installed revision and compare the private files with the backup locally. Do not print their contents.
-5. If authorized, [set up the hourly check](#hourly-check). Report the installed revision, opt-in status, result of the first check, timer status and any limits separately. Leave a working installation in place if a timer is unavailable.
+4. **In the target clone**, check that `git status --short` has no tracked edits and `git ls-files -- PERSONAL.md PROJECTS.md profiles/` prints nothing. Inspect the helper, verify the official origin and run the commands below. Confirm the installed revision. For a migration, compare the private files with the backup locally. Do not print their contents.
+5. For the standard installation, [set up the hourly check](#hourly-check). Reuse a verified matching job if present. Report the installed revision, automatic check status, result of the first check, timer status and any limits separately. Leave a working installation in place if a timer is unavailable.
 
 ```sh
 python -I -B tools/check.py --tracked

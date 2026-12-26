@@ -12,7 +12,7 @@ Understand the framework's architecture and intended behavior before making chan
 
 ## 2. Local installation
 
-Establish the complete framework within this local Codex project, preferably using Git to clone the repository so that future upstream updates remain available.
+Use a standalone Git clone of the official main branch in this local Codex project so it can receive updates. Reuse an existing matching clone.
 
 If Git is unavailable, download and extract the repository through another supported method.
 
@@ -72,8 +72,6 @@ Do not publish anything, push changes to the original GitHub repository, create 
 
 Preserve the ability to receive future framework updates without losing my personal configuration or project memory. Keep individual drafting preferences in an ignored PERSONAL.md. Never overwrite an existing register, profile or customization.
 
-After local verification, offer the optional updates in docs/updates.md. Explain checks on new drafting chats and the optional hourly timer. Leave both off unless I opt in. If I do, follow the setup guide and verify the modes I chose.
-
 ## 6. Verification
 
 Execute the repository's supplied validation utilities and behavioral acceptance checks wherever supported.
@@ -96,7 +94,13 @@ Correct identified deficiencies and repeat affected tests.
 
 Distinguish between files being present, instructions being configured, native skills being discovered, simulated behavior passing, and features being operationally verified. Never claim that an unavailable or untested capability has been successfully installed.
 
-## 7. Completion report
+## 7. Automatic framework updates
+
+I authorize automatic updates from the official repository above. After local verification, follow docs/updates.md now as part of this installation. Enable checks at the start of new drafting chats and schedule one hourly check while I am signed in, even when Codex is closed. Use only my user account and the reviewed, pinned updater. Do not ask me to opt in again.
+
+Verify the initial GitHub check, automatic checks and the hourly timer separately. Reuse a matching timer on repeat setup. Never overwrite local edits or publish my work. If any part is unavailable, keep the working parts enabled, finish setup and report the specific limitation and smallest remaining step.
+
+## 8. Completion report
 
 Conclude with the visual initialization status window specified by the framework.
 
@@ -108,7 +112,7 @@ Afterward, give me a brief beginner-friendly explanation of:
 - How to begin my first project.
 - How to create an Engineered Prompt.
 - How to modify an existing project's configuration.
-- How to receive future updates from the original GitHub repository.
+- Which update checks are active and how to pause them or roll back.
 
 If any installation step requires my intervention, complete all independent work first and provide the smallest remaining manual step.
 
