@@ -28,13 +28,27 @@ In a new Prompt Engineering chat, the conversation might go like this.
 >
 > **You** — The weekly email. It's a short list of shows in date order. Keep the same checks. Our team handles publication.
 
-After a few more decisions, PE recaps the brief.
+They settle on plain text, a 70-word listing limit and no email plot summaries. Here PE uses the fallback labels so the decisions are readable without color.
 
-> **PE** — Both formats use approved details, label doors and curtain separately and keep editorial notes out of public copy. Listings get one concrete stage image and a 70-word limit. The email gets a subject line and a chronological list. I'll leave layout to the editor. Does that capture it?
+> **PE · Original walkthrough** — **Your requirement** — Use the latest approved sheet for both formats. Flag conflicts privately and ask for missing facts. Start listings with one stage image, stay within 70 words and label doors and curtain separately. Give the weekly email a subject line and a chronological list without summaries. Deliver plain text for staff to publish. **Assumption awaiting approval** — The editor can choose layout. Check both drafts against a conflicting poster. Do you approve?
 >
-> **You** — Yes. Use plain text and keep the weekly email free of plot summaries. Finish the statement.
-
-The decisive detail is the conflict between two sources. “Write warmly” would leave the next agent guessing about a much more consequential choice.
+> **You** — Yes.
+>
+> **PE · Proposed recommendation** — Share the approved detail check across both writers. It avoids duplicate work, but an old sheet could affect both drafts. Recheck the revision before reuse. Accept, modify or decline?
+>
+> **You** — Accept if we always use the latest approved revision. No more suggestions.
+>
+> **PE** — If we can't verify which sheet is current, what should happen?
+>
+> **You** — Hold that show and ask. Continue the others.
+>
+> **PE · Focused walkthrough** — **Accepted recommendation** — Verify the current revision before reuse. If it's uncertain, pause that show and ask while the others continue. Do you approve that behavior?
+>
+> **You** — Yes.
+>
+> **PE · Revised walkthrough** — The change is a shared revision check. Both drafts start from the latest approved sheet. Hold only the affected show if a required fact or current revision is uncertain. Flag discrepancies privately. List title, date, venue, doors and curtain separately. Use a concrete opening image and 70 words at most for listings. Give the weekly email a subject and chronological list without plot summaries. **Approved assumption** — The editor chooses layout. Check both formats with a conflicting poster and a corrected time. Return plain text for staff to publish. May I draft this PIS?
+>
+> **You** — Yes.
 
 ### Example PIS
 
@@ -57,7 +71,7 @@ Build a shared check for approved event details, a listing writer and a weekly e
 Keep this Project Configuration chat for the initial setup, every later Project Configuration Statement and direct configuration requests. Report which rules changed, their scope, exceptions and unresolved items. In each other chat, begin work from one Engineered Prompt. Check inputs, draft the requested format, compare it with the source and correct errors before returning it. Recheck affected facts after revisions.
 
 ## 6. Resources and context
-Use the latest approved production sheet supplied for each show. It outranks a poster or draft. Put discrepancies in a private editor note. Keep individual show details out of standing rules. Check for a newer sheet before reusing facts. Avoid repeated searches and stop retrying if the necessary evidence is unavailable.
+Use the latest approved production sheet supplied for each show. It outranks a poster or draft. Put discrepancies in a private editor note. Keep individual show details out of standing rules. Verify the latest approved revision before reusing facts. If you cannot establish which revision is current, hold that show, ask and continue the others. Avoid repeated searches and stop retrying if the necessary evidence is unavailable.
 
 ## 7. Scope and autonomy
 Choose wording and layout. If an approved date, venue, doors time or curtain time is missing or conflicting across equally authoritative sources, flag the affected show and ask for clarification before finalizing it. Continue independent work on other shows. Draft only. Never publish, send an email or alter the source sheets.
@@ -84,6 +98,8 @@ PE checks the linked configuration conversation and asks one question about the 
 > **PE** — Does the 45-word limit include the title and event details?
 >
 > **You** — Yes. The private note is separate. Just this listing gets the shorter limit.
+
+PE walks through the one-off cap, approved revision, public facts, private discrepancy and word-count check. The user approves the original plan and ends suggestions. PE repeats the whole plan, identifies no additions and waits for revised approval. The user approves drafting.
 
 ### Example EP
 
@@ -132,6 +148,8 @@ The shorter limit expires with this assignment. Another listing still gets 70 wo
 After a few listings, the theatre team starts collecting running times. The user returns to **the original** `PIS | Pocket Stage` conversation in PE.
 
 > The PIS was applied. Include the confirmed running time in every future listing, but keep the weekly email as it is. If the duration is missing, leave it out. Don't rewrite existing material.
+
+PE refreshes the existing rules. The first walkthrough covers the new listing rule, unknown durations, unchanged emails and earlier work. The user approves. PE suggests counting duration within the current limit. This preserves the space budget at the cost of less descriptive copy. The user accepts and ends suggestions. PE walks through the full change, including that new constraint and checks with and without a duration. The user separately approves drafting.
 
 ### Example PCS
 

@@ -6,6 +6,12 @@
 
 Check that you opened the folder with [AGENTS.md](../AGENTS.md), [INSTALL.md](../INSTALL.md) and `.agents/skills/`. A ZIP may extract into a wrapper folder. A [one-line install request](../INSTALL_PROMPT.txt) should start setup directly. If an interview has already started in a downloaded copy, ask Codex to follow [INSTALL.md](../INSTALL.md) in this folder.
 
+## The interview lost its place or colors
+
+Return to the drafting conversation and ask for the last approved decision and open question. If part of the history is missing, supply only the relevant missing choice. Both the original and revised walkthroughs require your explicit approval. A request to speed up still preserves them.
+
+If interview text is hard to read, request the [five Markdown labels](guide.md#reading-and-resuming-an-interview). The receiving agent gets the clean prompt alone.
+
 ## Skills are on disk but missing from the session
 
 Ask the agent to distinguish files it can read from skills listed in the session. A direct read of a `SKILL.md` can provide the procedure while you investigate discovery. Reopen the folder in a fresh session. Check your client’s [skill discovery](https://learn.chatgpt.com/docs/build-skills) and [project instructions](https://learn.chatgpt.com/docs/agent-configuration/agents-md). Review higher-priority instructions or local overrides before editing them. Avoid installing duplicate global copies.

@@ -43,6 +43,34 @@
   "common": {
     "resolve": "manage-pe-projects",
     "interview": "interview-for-prompt",
+    "interview_flow": {
+      "routes": ["EP", "PIS", "PCS"],
+      "record": "conversation_only",
+      "presentation": {
+        "Your requirement": "#b3ffbe",
+        "Assumption awaiting approval": "#ffb3b3",
+        "Approved assumption": "#dc9dfc",
+        "Proposed recommendation": "#ffffb3",
+        "Accepted recommendation": "#b3edff"
+      },
+      "transitions": {
+        "discovery": {"unsure": "options", "ready": "original"},
+        "options": {"decide": "discovery"},
+        "original": {"correct": "discovery", "approve_original": "recommendations"},
+        "recommendations": {"offer": "decision", "pivot": "revisit", "finish": "revised"},
+        "decision": {
+          "accept": "recommendations", "reject": "recommendations", "modify": "decision",
+          "accept_with_questions": "focused", "pivot": "revisit", "finish": "revised"
+        },
+        "focused": {"ready": "focused_review", "pivot": "revisit"},
+        "focused_review": {"correct": "focused", "approve_detail": "recommendations", "pivot": "revisit"},
+        "revisit": {"ready": "changed_review"},
+        "changed_review": {"correct": "revisit", "approve_change": "recommendations"},
+        "revised": {"correct": "correction", "approve_revised": "write"},
+        "correction": {"ready": "revised"},
+        "write": {}
+      }
+    },
     "scope": "develop-prompt-scope",
     "review": "review-implementation-prompt",
     "refresh_before": [

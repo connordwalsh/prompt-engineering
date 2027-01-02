@@ -5,11 +5,13 @@ description: "Write or revise a PIS and offer authorized deployment for first-ti
 
 # Write a Project Initialization Statement
 
+Before drafting require explicit approval of the [original walkthrough](../interview-for-prompt/SKILL.md) and the [revised walkthrough](../develop-prompt-scope/SKILL.md) for this request. Resume the missing step even on direct invocation. Use clean Markdown with approved conditions, access checks, fallback behavior and success criteria. Exclude interview styling, status labels and decision records.
+
 Write one executable setup prompt addressed to the agent in the destination project's “Project Configuration” chat. Use the resolved project name and current standing decisions. Begin with an instruction to initialize it. The statement is the deliverable here. The receiving agent performs setup there.
 
 ## Fill the nine sections
 
-Use the following structure by default, with a focused paragraph under each heading. Supply concrete project details. Skip redundant questions and fill routine gaps with reasonable assumptions. Ask about unresolved consequential choices unless delegated.
+Use the following structure by default, with a focused paragraph under each heading. Supply concrete project details and approved assumptions. Leave routine execution to the initializer within the agreed limits. If a missing decision changes the approved vision, reopen that decision and renew the affected approvals.
 
 1. **Project purpose.** Define who the project serves, the recurring need and the intended change.
 2. **Project configuration.** Require the setup agent to inspect existing resources, preserve compatible directives, and actually create or refine focused project-local skills and workflows. Use AGENTS.md or the available equivalent. Where native installation is unavailable, supply reusable procedures and placement instructions. Keep setup and registration statuses distinct.

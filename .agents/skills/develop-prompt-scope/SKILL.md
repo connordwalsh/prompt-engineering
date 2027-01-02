@@ -1,30 +1,41 @@
 ---
 name: develop-prompt-scope
-description: "Develop the scope of a PIS, EP or PCS. Work through dependencies, tradeoffs and meaningful complications before drafting or revising."
+description: "After original walkthrough approval, develop an EP, PIS or eligible PCS through recommendations, changes of direction and explicit revised walkthrough approval."
 ---
 
-# Develop the scope of the prompt
+# Develop the approved vision
 
-Start with the current goal, the matched project's standing expectations, the experience described, constraints and delegated decisions. Check material conflicts and distinguish exceptions for this EP from permanent changes. A sufficiently detailed brief or a request to proceed can supply this starting point.
+Begin only after explicit approval of the original walkthrough. Otherwise return to [discovery](../interview-for-prompt/SKILL.md). Continue its decision record, color conventions and fallback. Keep the original approval as the comparison point even after changes.
 
-## Separate project rules from task details
+## Preserve the purpose
 
-For a **PCS**, work only in the originating PE chat after PIS deployment. Compare the current behavior, including adopted changes, with the intended result. Identify the narrowest scope that achieves the new standing rule, including dependent instructions and tests. Check one affected case and one exception or unaffected case. Surface consequential conflicts or migration choices without expanding a small change into a full project review. Keep historical deliverables intact unless the user asks to change them.
+Trace each requirement to a user goal, necessary dependency or explicit decision. Follow one realistic case from preparation to completion and change a consequential condition. Identify what must still hold, which response is acceptable and how to verify it. Keep the full endpoint clear across stages. Adapt to the work, such as narrative continuity, service handoffs or data recovery.
 
-For a **PIS**, compare two different work chats. Identify standing rules, recurring steps, reusable resources, and points where agents duplicate effort, lose direction, or consume unnecessary context. Map these to focused skills with activation criteria, minimal inputs, outputs, validation and stopping conditions. Prefer reusing a tested procedure over redoing discovery. Plan a non-live trial, a complication and a revision with observable statuses for the final setup report.
+- **EP** — Plan one assignment through completion with relevant defaults and local exceptions. Consider ambitious improvements, even outside the user's first approach.
+- **PIS** — Compare different future jobs. Identify reusable procedures, per-job inputs, decision limits and checks for drift, cost and waste. Include a trial, complication and revision.
+- **PCS** — Keep the change bounded to the deployed baseline and affected dependencies. Consider migration, preserved exceptions and an unchanged case. Preserve existing work unless the user changes its scope.
 
-For an **implementation prompt**, trace one assignment to its full endpoint, even when it has several stages. Apply relevant standing rules supplied for this project. If a task appears to contradict one, clarify a material conflict or state an authorized exception and its scope. Avoid changing the project's defaults.
+## Offer one decision at a time
 
-## Work through the experience
+Look for a genuinely different way of achieving the goal. Compare it against the original using the same constraints and success criteria. Raise a materially stronger alternative before details that depend on the approach. Keep the original unless the user chooses otherwise. Explore as far as the benefit justifies, without a fixed count or ceiling.
 
-1. Follow one case from the first needed input through the finished result. Include setup, handoffs, delivery, and later use only where they change what the agent must produce. If stages are useful, identify what remains after each stage and where to stop.
-2. Change one condition that matters to the goal. A source might be missing, a participant might withdraw, or a new scene might contradict an earlier detail. Describe what must still hold, how to handle the change, and what would demonstrate an acceptable outcome.
-3. Check feasibility against the actual resources, rights, costs, deadlines, and access the user described. Identify what the receiving agent needs, what can be supplied in the prompt, and where an alternative would change the outcome.
+1. Start with prerequisites. Explain one proposal in terms of the goal and what the user would experience. Give advantages, disadvantages, practical costs and dependencies. Identify extra work, risks and conflicts that arise when combined with earlier choices. If ideas depend on one another in both directions, present them together and weigh every viable combination. Ordinary one-way dependencies stay separate.
+2. Request a decision and wait. An edit changes the proposal. Clarify the resulting terms if needed. Remove rejected proposals from the vision, reconsider dependent ideas and avoid reintroducing a rejected choice. Keep optional and unanswered ideas out of requirements.
+3. Acceptance changes the recommendation from yellow to blue. Carry conditions alongside the idea in the record, all subsequent walkthroughs and the prompt. Establish evidence for satisfying each condition and separate responses when it fails or cannot be verified.
+4. If acceptance opens questions, pause for [focused discovery](../interview-for-prompt/SKILL.md), a walkthrough of the resulting behavior and explicit approval. Resolve corrections before resuming. Clear acceptance without new uncertainty needs no extra approval.
 
-## Resolve the decisions
+## When the goal changes
 
-For each major requirement, identify the user's reason or the dependency that makes it necessary. If removing it leaves the goal intact, check whether the user explicitly wanted it. Leave optional ideas out of the required work. Keep preferences distinct from hard constraints.
+If the audience, goal, scope or definition of success changes enough to invalidate the approved plan, pause. Identify affected decisions and preserve compatible ones. Reopen only the new uncertainties. Walk through the entire updated vision and wait for explicit approval before resuming recommendations. Reassess remaining dependencies. Keep routine refinements in the normal flow.
 
-Show a concise walkthrough when it brings a significant choice to light. Explain what each option gives up as well as what it achieves. Ask about the most consequential unresolved choice and wait. If two constraints conflict, explain the practical conflict before choosing a remedy. Respect delegated decisions and handle routine details within the stated limits.
+## Decide when to stop
 
-Carry the resulting scope, assumptions, exclusions, scenario, complication, and observable checks into drafting. Keep this working material in the conversation without creating a separate deliverable.
+Review the original vision and current decisions for missed needs, unresolved dependencies, emerging conflicts and unconventional opportunities. Present worthwhile additions under the same decision rules. When little further value remains, explain why and ask whether to continue, explore a particular area or proceed. Wait for the user's choice. They can end recommendations at any time. Omit unanswered ideas without classifying them as rejected. Resolve any consequential open conditions on accepted work.
+
+## Revised walkthrough
+
+Even when nothing changed, present the complete current experience in order, the execution plan, resources, limits, dependencies, contingencies and updated success checks. Distinguish every change since the original approved walkthrough, including subsequent discoveries and user corrections. Identify outstanding assumptions explicitly. Never substitute a change list for the whole vision.
+
+Request explicit approval and stop. On correction, preserve unrelated approvals, reopen affected decisions and present the entire corrected walkthrough again. Repeat until approved. This also applies to a simple PCS, expedited discovery, requests for the prompt alone and acceptance of every recommendation.
+
+Only approval of this full revised walkthrough after the original approval permits drafting. Pass the approved scope and checks to the selected writer. Delivery is a separate decision.

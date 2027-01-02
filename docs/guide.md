@@ -38,12 +38,27 @@ When title controls are available, PE names the drafting chat and verifies new d
 ## How an idea becomes a prompt
 
 1. **Identify the job.** PE infers whether you want setup or a single assignment and asks for missing details. If local and ChatGPT projects share a name, specify which one you mean.
-2. **Explore the difference between a passable result and one you'd use.** Expect one focused question at a time. A substantial new idea might take six to ten questions. A settled brief might take one or none. Examples, near misses and decisions about what can be sacrificed carry more weight than a long list of adjectives.
-3. **Review a short recap.** Correct assumptions and delegate routine choices. PE walks through a typical case and a complication. For a new project it compares two recurring jobs to find the rules they should share.
-4. **Review the complete prompt.** Read it as if you just opened a fresh chat. Could you start work using only the supplied information? Would you know when to stop? Ask for a revision and PE returns a complete replacement by default.
-5. **Choose delivery.** The prompt is one copyable block. For a PIS or PCS, PE automatically asks just below it whether to send the statement for implementation and check the result here. “The wording looks right” approves the text. A clear yes to the delivery question authorizes the action it describes.
+2. **Describe the result.** One question at a time, work through actual use, what could go wrong and what the receiving agent can access. PE explains existing rules that change a decision. It will ask what matters most if two goals compete. For a subjective choice, show a reference or compare small samples. When you're unsure, ask PE to weigh options and recommend one for that choice.
+3. **Approve the original walkthrough.** See the whole plan, including assumptions, exceptions and checks. Point out a mistake and PE will investigate and walk through the corrected version again. A settled brief can start here.
+4. **Consider improvements.** PE presents justified ideas in dependency order, one at a time. You'll see what each adds, what it costs and what changes elsewhere. Only choices that depend on each other both ways come together. Accept, modify or decline. A “yes, if” keeps its condition, including how to verify it and what to do if verification fails.
+5. **Develop an idea if needed.** An unresolved detail pauses recommendations for focused questions and your approval of the resulting behavior. Change the goal substantially and PE rechecks the entire updated vision before continuing. You keep compatible decisions.
+6. **Decide when to stop.** PE checks for missed opportunities and tells you when it sees little value in more proposals. Explore further, pick an area or finish at any time. Declined ideas disappear. Unanswered ideas stay outside the plan without counting as refusals.
+7. **Approve the revised walkthrough.** See the full vision and what changed from the first approval. Corrections lead to a fresh, complete walkthrough. Both approvals apply even when nothing changed, you delegated choices or you requested only the prompt.
+8. **Choose delivery.** Review one clean Markdown block. Agreement to draft leaves the prompt here. A separate yes to the delivery offer authorizes the described action.
 
-Useful directions at any point include “Give me two interpretations with consequences,” “Keep asking about the audience,” “Leave the technical choices to the agent,” and “Use your judgment and finish.”
+### Reading and resuming an interview
+
+The [interview skill](../.agents/skills/interview-for-prompt/SKILL.md) uses colored text where supported. If you can't read the colors, say so. PE will use these same labels in ordinary Markdown.
+
+| Label | Color | What to do |
+| --- | --- | --- |
+| Your requirement | Green | Correct a misunderstanding if needed. |
+| Assumption awaiting approval | Red | Review a choice PE made on your behalf. |
+| Approved assumption | Purple | This choice was confirmed in a walkthrough. |
+| Proposed recommendation | Yellow | Decide on the suggestion. |
+| Accepted recommendation | Blue | Check its terms in the revised walkthrough. |
+
+Ask “Show me the decision record” to see what changed and why. The record stays in the interview. After a pause, “Continue” brings you back to the open decision. It never supplies missing consent. To move quickly, say “Use your judgment for routine details and skip optional suggestions.” You'll still approve each walkthrough.
 
 ## What happens when you say yes
 

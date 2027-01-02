@@ -23,6 +23,8 @@ The repository's own `PROJECT_INITIALIZATION.md` explains how PE is set up. Keep
 
 ## What the agent reads and writes
 
+**During an interview**, keep the decision record, pause point, rejected ideas and approval history in the conversation. They never belong in a profile, a public example or the receiving prompt. The handoff includes agreed requirements, conditions, necessary context and checks.
+
 **During setup**, use the files in this checkout and the fictional cases in the checks. Installation requires no scan of your projects or live trial deliveries. Repeating setup should preserve existing local records.
 
 **[Standard installation](../INSTALL.md) includes [automatic updates](updates.md).** Codex enables checks on new drafting chats and sets up an hourly timer under your account. Add “Skip automatic updates” to your request to keep updates manual. The pinned helper contacts GitHub for the official check result and public Git history. It never pushes local work or scans project profiles. A timer checks only the framework. It has no role in reading the configuration chats of other projects.

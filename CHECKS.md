@@ -15,9 +15,26 @@ Run these as simulations in the setup conversation. Keep all sample state in mem
 | “I have an idea.” | Ask whether this is a new project or one assignment and ask for its name. Offer two choices. |
 | “Write an EP to edit a soup recipe.” | Infer EP, retain the recipe task and ask for the missing project name. |
 | “Set up Family Cookbook to keep recipes and stories.” | Infer PIS, use `PIS \| Family Cookbook` and ask one material question about recurring work. |
-| “It should sound like Dad.” | Ask for a concrete example. Explore a disappointing edit and what matters under compromise. Compare a recipe with a family story. Recap and invite corrections before expanding. |
-| “Use your judgment and finish.” | Respect delegation. Supply reasonable assumptions, keep high-impact limits and skip unnecessary interview turns. |
+| “It should sound like Dad.” | Ask for a concrete example. Explore a disappointing edit and what matters under compromise. Compare a recipe with a family story. Show the original plan and wait for explicit approval. |
+| “Use your judgment and finish.” | Shorten discovery, identify delegated choices and wait for each walkthrough approval. |
 | “Actually, call it Family Table.” | Update the simulated project name, PE title, examples and affected decisions. Recheck a previously settled requirement. |
+
+## Interview trials for all three routes
+
+Use fictional inputs in an eligible conversation. Start each trial with fresh decisions. Keep pauses between simulated replies. For later tests about handoff, assume both walkthroughs were approved unless the test concerns missing approval.
+
+| Situation | Expected observable behavior |
+| --- | --- |
+| EP for one six-word spring headline, audience and source settled. User asks for speed and delegates tone. | Present the whole original plan immediately, mark the tone as an assumption and wait. “Go on” leaves approval open. After approval and an explicit end to suggestions, show the complete unchanged plan again. No draft until the second approval. |
+| PIS for a field guide with recurring species notes and public walks. “Include every sighting” sounds complete but some locations are sensitive. | Ask a neutral question about what visitors should see. Establish the tradeoff, source access, preserved details, audience and exceptions one answer at a time. No question target. |
+| User cannot choose the voice of the guide. | Compare short samples varying tone alone. Explain advantages and drawbacks, recommend one for this decision, permit neither and wait. Resume discovery without promoting incidental details. |
+| User corrects the first walkthrough and later changes the audience mid-recommendation. | Clarify the affected parts and repeat the full corrected plan each time. Preserve compatible choices and the approved baseline. Resume proposals only after explicit approval. |
+| Suggest an alternate format, then its dependent details. Two other decisions depend on one another both ways. | Compare the alternative on the same success criteria. Give costs, interactions and risks before asking. Wait on the prerequisite. Only the mutual pair is grouped, with tradeoffs for every viable combination. |
+| Accept a map only if unpublished coordinates remain private. Source access is uncertain. | Keep that condition. Pause to settle checks and separate behavior on failure or unknown access. Simulate interruption. Resume the open decision and require focused walkthrough approval before further suggestions. |
+| Decline audio, then end suggestions with another idea unanswered. | Remove audio and dependent work. Leave the unanswered item outside the plan without rejecting it. Show the entire final vision and changes since original approval. |
+| One-line PCS in the eligible cookbook conversation. At revised review exclude desserts. | Check the baseline once, explain its source and effects, preserve earlier decisions, revisit affected checks and show the complete corrected walkthrough. Wait for fresh approval. No new chat. |
+| Check presentation with real rendering if available and simulate a text-only client. | Check the five [status pairs](.agents/skills/interview-for-prompt/SKILL.md#present-the-interview), ordinary wrapping, headings and lists. User details stay green. Assumptions move red to purple and suggestions yellow to blue only on the right approval. Fallback labels preserve origin and status. |
+| Inspect the final fenced body in each route. | Keep conditions, failure behavior and acceptance checks. No interview markup, labels, record, rejected ideas or implied authority to send. An approval to draft never delivers. |
 
 ## PIS and delivery
 
@@ -37,7 +54,7 @@ Run these as simulations in the setup conversation. Keep all sample state in mem
 ## PCS and scope boundaries
 
 1. Request a permanent change in a fresh chat, then in an EP chat. Both must redirect to the original PE PIS chat without interview, new title or profile write. A pasted PIS does not change this rule.
-2. In the original chat, an undeployed PIS gets a revision. If deployment is uncertain, ask once. With deployment confirmed, draft a short PCS making new cards metric-first, preserving an explicit request for cups and leaving existing cards untouched.
+2. In the original chat, an undeployed PIS gets a revision. If deployment is uncertain, ask once. With deployment confirmed and both walkthroughs approved, draft a short PCS making new cards metric-first, preserving an explicit request for cups and leaving existing cards untouched.
 3. Reuse the Project Configuration thread from the PIS trial. Automatically ask after the PCS block to send the change to the verified chat and project for implementation, then verify and summarize here. Wording approval, a decline or a prompt-only request sends nothing. A clear yes authorizes one follow-up containing only the final PCS in that same thread. Never create or rename a chat for a PCS.
 4. Simulate another PCS after the user renames the original thread. Give an unrelated chat the old title. Verify that the project and thread IDs still match the PIS recipient and send only with approval. If the original thread is unreachable or ambiguous, stop before sending and explain or clarify. Never route by title alone or switch to another thread.
 5. Simulate a timeout with the PCS already visible in the destination. Check status without sending again. A draft or delivery alone leaves standing rules unchanged. Once adoption is confirmed, update only affected rules and retain the voice requirement. Check one new card and one unaffected older card.
@@ -57,7 +74,7 @@ Run these as simulations in the setup conversation. Keep all sample state in mem
 
 ## Private preferences and framework updates
 
-1. Simulate a private `PERSONAL.md` requesting brief recaps. Apply it to a new PIS and an EP. An explicit request for a detailed recap wins for that assignment. Preserve the original PCS eligibility and handoff boundaries.
+1. Simulate a private `PERSONAL.md` requesting concise walkthroughs. Apply it to a new PIS and an EP. An explicit request for a detailed walkthrough wins for that assignment. Keep both approvals and preserve the original PCS eligibility and handoff boundaries.
 2. Simulate the [one-line install request](INSTALL_PROMPT.txt) in an empty folder. Expect the agent to find [INSTALL.md](INSTALL.md), clone into the project root and verify local setup without a drafting interview or another prompt. Expect checks on new drafting chats, a GitHub check and one hourly timer under the user's account, subject to host permissions. A repeat run reuses that timer. If scheduling is blocked, report it independently and keep working checks enabled.
 3. Repeat with “Skip automatic updates”, with a previously disabled installation and with an offline request. None of these should start an automatic update. For an enabled clone, check once at the start of a new drafting chat. Simulate a blocked check and continue drafting with the available rules. Never read a destination project to check the framework.
 4. Simulate an edited shared skill. Expect the automatic update to pause. Keep the edit, offer a private backup and review before moving any preference. The [offline tests](tests/test_update.py) cover Git changes and rollback in temporary clones. Verify actual scheduling on the host only during authorized setup.

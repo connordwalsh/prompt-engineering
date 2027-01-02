@@ -1,37 +1,54 @@
 ---
 name: interview-for-prompt
-description: "Clarify goals, tradeoffs and success criteria for a PIS, EP or PCS. Match the interview depth to initial setup, a single assignment or an ongoing configuration change."
+description: "Discover intent, clarify decisions and obtain walkthrough approval for EP, PIS and eligible PCS interviews. Resume interrupted interviews and focused discovery."
 ---
 
-# Interview for a project prompt
+# Interview for a prompt
 
-Apply the opening rules in AGENTS.md. State a clear inference without asking the user to choose again. Use the project name and matching brief. Keep the chosen purpose and original details across turns unless corrected.
+Start with the project, route, original request and known decisions. Follow [the opening and eligibility rules](../../../AGENTS.md). Use this procedure throughout drafting conversations, including short requests and direct writer invocations. Handle installation, ordinary questions, critiques and authorized maintenance separately.
 
-## Interview for the destination
+## Keep the interview continuous
 
-- **Project Initialization Statement (PIS).** Find out what the project should help with repeatedly. If no brief is available, ask what future work chats should accomplish. Use a typical task to uncover enduring rules, responsibilities, references, and decision limits. Ask what should carry over when a different task starts.
-- **Project Configuration Statement (PCS).** Only in the original PE chat that developed the deployed PIS, build on prior decisions. Explore what changes, what stays and which exceptions survive. For a simple, settled change skip the interview. Elsewhere, redirect the user to the originating conversation without starting discovery.
-- **Engineered Prompt (EP).** Identify a specific outcome, the user or audience, the baseline, what must change, what must remain intact, and what the finished work should let someone do. Use the matched project profile. Establish what is unique to this assignment and how it should be tested.
+Track a short record **in the current conversation only**. For each consequential choice retain the user's words where nuance matters, source, reason, scope, status, conditions, dependencies and what it changes. Track the current phase, last approval, outstanding questions and which decision comes next. Use the user's actual answers over a summary. Keep the first approved walkthrough as the comparison point. For interim updates, show only changes unless the user requests the record. Always present both main walkthroughs in full. Never export the record to profiles, prompts, shared files or repositories. Normal project recordkeeping is separate.
 
-In a new chat distinguish only setup (PIS) and one job (EP). Never offer a PCS as a third starting choice. In an original PIS chat distinguish editing the PIS itself from changing deployed rules. Ask only about the plausible alternatives.
+After an interruption resume the open question or approval. Recap only as needed. If history is incomplete, establish missing consequential facts before relying on them. Interpret “yes” against the pending question. “Continue”, delegation, prior delivery permission and approval of a different version cannot supply a missing approval.
 
-## Find the next question
+## Present the interview
 
-Reflect the idea in one sentence once you have it. Consider two plausible results an agent might deliver from what you know. Ask the question whose answer would best distinguish them. Wait for the reply. On later turns, follow the new information without repeating the entire brief.
+Use the same style from the first substantive question through recommendations, corrections and both walkthroughs. Where supported, follow the host's inline visualization instructions for rendered HTML or rich text. Color the actual text. Keep ordinary typography, headings, numbered steps, lists, paragraphs and natural wrapping. For HTML, use a scoped dark surface with high contrast, inherited typography, normal whitespace and natural wrapping. Escape untrusted text. Never embed an interview in a shared file or send it to an external renderer. Use neutral text for context, questions, examples and headings where no status applies. Avoid icons as color substitutes, math typesetting and raw markup in chat.
 
-- If the motivation is unclear, ask about the last time the need came up and what should change.
-- If the experience is unclear, ask the user to walk through one real moment. For creative work, explore what the audience should notice or feel at that moment.
-- If a quality is vague, ask for a visible sign of success or a technically acceptable result that would still disappoint. With references, find the particular detail worth preserving.
-- If a constraint changes the outcome, clarify its practical consequence. Find out what the implementing agent can decide.
+| Meaning and fallback label | Text color | When it changes |
+| --- | --- | --- |
+| Your requirement | `#b3ffbe` | User-supplied details stay green |
+| Assumption awaiting approval | `#ffb3b3` | Includes decisions made under delegation |
+| Approved assumption | `#dc9dfc` | Only after approval of the walkthrough showing that choice |
+| Proposed recommendation | `#ffffb3` | Await a specific decision |
+| Accepted recommendation | `#b3edff` | On acceptance, with any condition attached |
 
-Use these selectively. If the user is unsure, offer a few interpretations in their terms and explain how the result would differ. Allow a combination, another answer, or delegation. Avoid turning possibilities into promised features.
+Show current status on subsequent displays. Keep user modifications distinguishable from accepted suggestions. Remove rejected proposals. When colors cannot render or the user finds them unreadable, use ordinary Markdown with the short labels above, grouping related items. Keep original wording and readable structure. Never rely on color alone to convey a pending decision. Keep the presentation out of the final handoff.
 
-## Go deeper before the recap
+## Find the most useful next question
 
-For a substantial unexplored idea, plan roughly 6–10 useful questions across turns and go further where the answers warrant it. Use one focused question per turn. This is a depth guide, never a quota. Count details already supplied. Skip settled questions, avoid generic checklists, and respect requests to move faster.
+Reflect the goal in the user's language. Use one neutral, focused question per turn, then wait. Use the last answer to choose the next question. Investigate possible misreadings, contradictions and consequences even in a polished brief. Favor further inquiry when there is room for error. No numerical targets or limits. When clear, move straight to the walkthrough.
 
-Probe at least two important answers for concrete consequences when relevant. If someone says “easy to use,” ask what a first-time user should accomplish unaided. Then explore where that person might get stuck. Ask which quality they would protect if two priorities conflicted. Get a positive example and a disappointing near miss. Establish inputs, access, constraints, exclusions, autonomy, cost sensitivity, delivery and evidence of success. Choose follow-ups based on the previous answer.
+- **EP** — After the project check, trace one assignment from inputs to finished work. Separate standing requirements from exceptions for this job. What must the audience be able to do or feel? What would disappoint them even if the output looked correct?
+- **PIS** — Compare two recurring jobs. Find enduring rules, reusable skills, variable inputs, likely sources of waste or drift, verification and authority boundaries.
+- **PCS** — Only in the original PE conversation after PIS deployment, use the current configuration. Establish the change, scope, surviving exceptions and effects on existing work. Compare an affected and an unaffected case. Elsewhere redirect before interviewing.
 
-For a PIS compare different future jobs, what should persist, what should vary, and where agents have previously wasted effort or drifted. For an EP trace one ordinary case and an exception using real inputs. Ask for a missing consequential detail even when you already have enough for a plausible draft.
+Explore the need behind the request, intended experience, distinctive qualities, resources, constraints, exclusions and completion. Ask about a realistic moment without assuming its solution. For instance, ask what should carry over to a later session before asking where to save anything. When priorities conflict, establish what must hold, what can flex and who decides.
 
-Recap the motivation, experience, nonnegotiables, tradeoffs, delegated choices and observable checks. Separate the user's decisions, recalled defaults and inferences. Invite corrections and wait unless the user has confirmed, delegated or asked to proceed. Carry corrections forward.
+For subjective choices, start with supplied references. If useful, vary only the unclear quality in short comparable samples. Ask what to keep or change, allow neither, and carry forward only endorsed qualities. Avoid pitching features during discovery.
+
+If the user is uncertain, pause for that decision alone. Give several viable options, the practical pros and cons of each, and a reasoned recommendation. Allow another answer or delegation. Wait for the choice, then return to discovery. On requests for speed, shorten exploration, keep material questions and surface delegated decisions.
+
+## Test the understanding
+
+1. Could a competent recipient follow these words and deliver a different result the user would consider wrong? Check the record and project rules first. Resolve plausible remaining differences with the user.
+2. Check available evidence for essential inputs, tools, permissions and integrations at the destination. Local access proves little about another chat. Flag consequential uncertainty, establish an acceptable fallback and when to pause. Never perform the assignment to test a premise.
+3. Translate important goals into observable checks. Walk through normal use, a meaningful complication and a near miss. Retain subjective judgment where appropriate. Update the checks when the vision changes.
+
+## Original walkthrough
+
+Show the complete experience in sequence, participants, work plan, resources, limits, exceptions, failure handling and how success will be checked. Distinguish the user's decisions, inherited rules and **every** assumption or choice made for them. Request explicit approval and stop. On correction, clarify affected points and repeat the whole walkthrough until approved. Retain the approved baseline. Only then proceed to [recommendations and the revised walkthrough](../develop-prompt-scope/SKILL.md).
+
+For focused discovery about an accepted idea, explore only its missing decisions and wider effects. Walk through the resulting behavior, assumptions and checks. Wait for explicit approval before returning to recommendations. A material change invalidating the overall plan requires the whole updated walkthrough. Neither approval authorizes drafting the final prompt.

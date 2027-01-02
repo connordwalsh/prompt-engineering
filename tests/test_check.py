@@ -2,6 +2,7 @@
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import json
+import re
 import runpy
 import shutil
 import subprocess
@@ -59,6 +60,85 @@ class ReleaseTests(unittest.TestCase):
         self.save()
         with self.assertRaisesRegex(ValueError, "PCS"):
             verify(self.root)
+
+    def test_interview_traces(self):
+        # Play fictional decisions against the public map, without a model or a live destination.
+        flow = self.index["common"]["interview_flow"]
+        traces = {
+            "EP": [
+                ("ready expedite delegate continue", "original"),
+                ("approve_original finish", "revised"),
+                ("continue", "revised"),
+            ],
+            "PIS": [
+                ("unsure pause resume", "options"),
+                ("decide ready correct ready approve_original", "recommendations"),
+                ("offer modify accept_with_questions pause resume", "focused"),
+                ("ready correct ready", "focused_review"),
+                ("approve_detail offer accept pivot ready", "changed_review"),
+                ("correct ready approve_change offer reject", "recommendations"),
+                ("offer finish", "revised"),
+            ],
+            "PCS": [
+                ("ready", "original"),
+                ("approve_original offer reject finish correct", "correction"),
+                ("ready", "revised"),
+            ],
+        }
+        self.assertEqual(set(traces), set(flow["routes"]))
+        for route, steps in traces.items():
+            with self.subTest(route=route):
+                state = "discovery"
+                for events, expected in steps:
+                    for event in events.split():
+                        choices = flow["transitions"][state]
+                        if event in {"pause", "resume", "continue", "expedite", "delegate"}:
+                            self.assertNotIn(event, choices)
+                        else:
+                            state = choices[event]
+                    self.assertEqual(state, expected)
+                self.assertEqual(flow["transitions"][state]["approve_revised"], "write")
+                self.assertFalse(flow["transitions"]["write"])
+
+    def test_interview_cannot_skip_a_review_or_send(self):
+        phases = self.index["common"]["interview_flow"]["transitions"]
+        for source, target in (("discovery", "recommendations"), ("original", "decision"),
+                               ("focused", "recommendations"), ("changed_review", "recommendations"),
+                               ("decision", "write"), ("revised", "write"), ("write", "send")):
+            with self.subTest(source=source):
+                phases[source]["continue"] = target
+                self.save()
+                with self.assertRaisesRegex(ValueError, "bypass|authorize delivery"):
+                    verify(self.root)
+                del phases[source]["continue"]
+
+    def test_interview_presentation(self):
+        flow = self.index["common"]["interview_flow"]
+        self.assertEqual(flow["presentation"], {
+            "Your requirement": "#b3ffbe", "Assumption awaiting approval": "#ffb3b3",
+            "Approved assumption": "#dc9dfc", "Proposed recommendation": "#ffffb3",
+            "Accepted recommendation": "#b3edff",
+        })
+        flow["presentation"]["Accepted recommendation"] = "#ffffff"
+        self.save()
+        with self.assertRaisesRegex(ValueError, "fallback label"):
+            verify(self.root)
+
+    def test_decision_record_stays_in_conversation(self):
+        self.index["common"]["interview_flow"]["record"] = "profile"
+        self.save()
+        with self.assertRaisesRegex(ValueError, "privacy"):
+            verify(self.root)
+
+    def test_example_handoffs_are_clean(self):
+        example = (self.root / "docs/examples.md").read_text(encoding="utf-8")
+        blocks = re.findall(r"^```text\n(.*?)^```$", example, re.M | re.S)
+        self.assertEqual(len(blocks), len(self.index["routes"]))
+        palette = self.index["common"]["interview_flow"]["presentation"]
+        for body in blocks:
+            self.assertTrue(body.strip())
+            for marker in (*palette, *palette.values(), "<span", "<style", "decision record"):
+                self.assertNotIn(marker.lower(), body.lower())
 
     def test_statement_review_is_tied_to_the_result_and_original_chat(self):
         review = self.index["common"]["implementation_review"]

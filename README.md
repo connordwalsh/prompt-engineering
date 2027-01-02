@@ -40,7 +40,9 @@ Start a new drafting chat for a PIS or EP. To write a PCS, return to the convers
 
 > I want to set up Pocket Stage for our theatre. Help us write show listings and weekly emails without losing our voice.
 
-Codex should infer that you want a PIS, keep the name and ask one focused question. It explores a real scenario, checks what would make an otherwise good result disappointing, and works out what can be delegated. You can ask it to move faster.
+Codex infers a PIS and asks about the audience or a real listing. It checks for competing interpretations, verifies what the destination can access and explores how you will judge success.
+
+**You approve two walkthroughs.** First confirm the original vision. Then consider improvements one at a time, with costs and tradeoffs. Finally review the complete revised plan and approve it before drafting. You can speed up questions or end recommendations early. Both approvals still apply. See [the interview guide](docs/guide.md#how-an-idea-becomes-a-prompt) for the colors, decision record and plain-text fallback.
 
 You receive **one copyable prompt**. For a PIS or PCS, PE asks whether to send the statement to **Project Configuration** for implementation. If you agree, PE follows the result and [checks and summarizes it](docs/guide.md#what-happens-when-you-say-yes) in your original PIS chat. For an EP, the offer starts a new work chat. Approving the wording alone sends nothing. Say “Just give me the prompt” to handle delivery yourself.
 

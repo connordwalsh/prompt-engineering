@@ -29,9 +29,13 @@ For each major outcome, find an observable way to tell whether it was achieved. 
 
 ## Compare against the latest decisions
 
+For a PE draft verify explicit approval of the original walkthrough before general recommendations and the complete revised walkthrough before drafting. Verify any focused or changed-goal walkthroughs and corrections were resolved in order. If a required step was missed, resume it before producing a replacement. This does not require an interview for a standalone critique.
+
+Check every conditional acceptance against the record, including the verification method and behavior on failure or uncertainty. Distinguish access here from access at the destination. Keep the final body clean Markdown. Exclude interview colors, approval labels, the decision record and rejected or unanswered proposals. Preserve formatting instructions or color values that are themselves part of the requested work.
+
 Check both directions. Every important user decision should survive in the prompt. Every material requirement should follow from the user's intent, a needed dependency, or an authorized decision. Look for rejected ideas promoted to requirements, unmarked assumptions, and stale details in examples, file formats, or tests after a revision.
 
-Correct gaps supported by the conversation and rerun the affected checks. When a choice is essential and still belongs to the user, ask a focused question before finalizing. Respect a request to proceed with assumptions. Remove accidental placeholders, references to prior chat, and conflicting instructions. Keep intentional template fields when the requested deliverable is a template.
+Correct gaps supported by the conversation and rerun the affected checks. When a choice is essential and still belongs to the user, ask a focused question before finalizing. Use only assumptions covered by the approved vision. Remove accidental placeholders, references to prior chat, and conflicting instructions. Keep intentional template fields when the requested deliverable is a template.
 
 Verify the requested language and format. For a standard handoff, check that copying the single outer block captures the entire prompt, even when it contains a code sample. Deliver the corrected prompt without a separate scorecard. Keep the offer outside the block. Require explicit authorization for the final version and destination.
 

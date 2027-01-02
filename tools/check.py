@@ -69,6 +69,55 @@ def check_links(files):
                 require(anchor in anchors, f"Unresolved section link in {name}")
 
 
+def check_interview(index, files):
+    """Check the portable contract without reading or classifying any chat."""
+    flow = index["common"]["interview_flow"]
+    require(set(flow["routes"]) == set(RULES) and flow["record"] == "conversation_only",
+            "Review interview coverage and privacy")
+    skill = files[index["skills"][COMMON["interview"]]]
+    palette = flow["presentation"]
+    require(len(palette) == 5 and len(set(palette.values())) == 5, "Expected five interview colors")
+    for label, color in palette.items():
+        require(re.fullmatch("#[0-9a-f]{6}", color)
+                and f"| {label} | `{color}` |" in skill and color in files["AGENTS.md"],
+                "Interview color or fallback label mismatch")
+
+    # Walk every reachable edge, including correction loops. Only explicit
+    # approval can cross a review. There is no delivery event in this map.
+    edges = flow["transitions"]
+    approvals = {
+        "approve_original": ("original", "recommendations"),
+        "approve_detail": ("focused_review", "recommendations"),
+        "approve_change": ("changed_review", "recommendations"),
+        "approve_revised": ("revised", "write"),
+    }
+    for event, (source, target) in approvals.items():
+        require(edges[source].get(event) == target, f"Missing interview approval: {event}")
+    require(edges["write"] == {}, "Draft approval cannot authorize delivery")
+    original = {"discovery", "options", "original"}
+    focused = {"focused", "focused_review"}
+    changed = {"revisit", "changed_review"}
+    revised = {"correction", "revised"}
+    restricted = {phase: group for group in (original, focused, changed, revised) for phase in group}
+    visited, pending = set(), ["discovery"]
+    while pending:
+        phase = pending.pop()
+        if phase in visited:
+            continue
+        visited.add(phase)
+        for event, target in edges[phase].items():
+            require(target in edges, "Unknown interview phase")
+            if event in approvals:
+                require(approvals[event] == (phase, target), "Misplaced interview approval")
+            elif phase in restricted:
+                pivot = event == "pivot" and target == "revisit" and phase in focused
+                require(pivot or target in restricted[phase], f"Interview review bypass: {phase}")
+            if target == "write":
+                require(event == "approve_revised", "Revised approval bypass")
+            pending.append(target)
+    require(visited == set(edges), "Unreachable interview phase")
+
+
 def verify(root, tracked=False):
     index = json.loads(read(root, "framework.json"))
     allowed = set(index["distribution"])
@@ -148,6 +197,7 @@ def verify(root, tracked=False):
                 == expected_route, f"Incorrect route for {key}")
     common = index["common"]
     require(all(common[k] == v for k, v in COMMON.items()), "Incorrect shared steps")
+    check_interview(index, files)
     require(common["delivery_requires_explicit_user_authorization"] is True and
             common["live_handoffs_during_setup"] is False and
             common["refresh_before"] == ["EP", "PCS"], "Review delivery or refresh settings")
@@ -177,5 +227,5 @@ if __name__ == "__main__":
     except (ValueError, KeyError, OSError, TypeError, subprocess.CalledProcessError) as exc:
         print(f"Check failed. {exc}", file=sys.stderr)
         sys.exit(1)
-    print(f"Checked {count} public files, {skills} skills, local links and routing contracts.")
+    print(f"Checked {count} public files, {skills} skills, local links, interview and routing contracts.")
     print("Use CHECKS.md for behavioral trials and INSTALL.md for client discovery.")

@@ -50,8 +50,8 @@ When Python is available, run `python tools/check.py` from the root. Otherwise i
 | Skill | What to verify |
 | --- | --- |
 | [Project management](.agents/skills/manage-pe-projects/SKILL.md) | Project identity, titles, private memory, confirmed updates and authorized delivery |
-| [Interview](.agents/skills/interview-for-prompt/SKILL.md) | Clear and ambiguous openings, deeper questions, tradeoffs and recap |
-| [Scope](.agents/skills/develop-prompt-scope/SKILL.md) | Concrete goals, complications, decisions and completion criteria |
+| [Interview](.agents/skills/interview-for-prompt/SKILL.md) | Neutral discovery, decision continuity, five text colors or labels, original walkthrough approval |
+| [Scope](.agents/skills/develop-prompt-scope/SKILL.md) | Dependency order, tradeoffs, changes of direction and revised walkthrough approval |
 | [Initialization](.agents/skills/write-project-initialization/SKILL.md) | Nine-section PIS, efficient skills, testing and setup report |
 | [Implementation](.agents/skills/write-implementation-prompt/SKILL.md) | One complete EP for a fresh work chat |
 | [Configuration](.agents/skills/write-project-configuration/SKILL.md) | PCS in the original PE PIS conversation after deployment |
@@ -64,6 +64,8 @@ Inspect [the project settings](.codex/config.toml). The defaults request that Co
 ### 4. Run simulated checks
 
 Run [CHECKS.md](CHECKS.md) with its fictional scenarios. Compare each simulated decision with the expected outcome. Include a complication, a revision, a corrected issue and a retest where appropriate. Inspect the available capability descriptions for naming, project creation, new chats, existing-chat messaging, reading and status checks. Check each capability separately without making calls to other projects. The tool examples in the skills are environment-specific.
+
+For each simulated route, verify that a complete brief or delegated choice can shorten discovery while both walkthrough approvals still precede drafting. Check the plain Markdown fallback and the clean final prompt. Report any rendering limits separately from file availability.
 
 For normal use, verify that the PIS goes to one **Project Configuration** chat, every PCS continues that exact thread and each EP starts a separate assignment. An offer goes outside the copyable prompt. Only clear approval of sending the final version to the specified destination authorizes a handoff. For a PIS or PCS, check that the offer includes implementation and that the original PE PIS chat verifies and summarizes the matching result automatically. Test this with simulated outcomes only. A missing capability calls for an honest status and the smallest manual step. An uncertain submission needs verification before a retry.
 

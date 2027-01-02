@@ -17,7 +17,9 @@ Before any PCS discovery, verify that this is the PE conversation where the same
 
 After eligibility is established, ensure [PE project management](../manage-pe-projects/SKILL.md) has handled the configuration refresh for this request. Start from the deployed PIS, previously adopted PCSs, confirmed direct changes and the user's latest decisions. If the desired change is already in force, say so and avoid redundant delivery. Use the matching PE profile as context. A profile may differ from live configuration. Distinguish earlier proposals from applied rules. Reuse known details without asking the user to repeat the original interview or paste the statement again.
 
-Identify the practical difference the user wants. If necessary, ask which future work is affected, when the change applies, and what should stay the same. Distinguish a default from an unconditional rule. For example, “use metric by default” still permits an explicit request for cups. If the duration is unclear, ask whether this applies to one job or to future jobs. For a clear, bounded change, draft directly.
+Identify the practical difference the user wants. If necessary, ask which future work is affected, when the change applies, and what should stay the same. Distinguish a default from an unconditional rule. For example, “use metric by default” still permits an explicit request for cups. If the duration is unclear, ask whether this applies to one job or to future jobs.
+
+Before drafting require explicit approval of the [original walkthrough](../interview-for-prompt/SKILL.md) and the [revised walkthrough](../develop-prompt-scope/SKILL.md) for this request. Resume the missing step even on direct invocation. Use clean Markdown with approved conditions, access checks, fallback behavior and success criteria. Exclude interview styling, status labels and decision records. Approval of the PIS or a previous PCS does not carry over. A fully specified change can start at a short original walkthrough. Both approvals apply even to a one-line statement.
 
 ## Match the statement to the change
 

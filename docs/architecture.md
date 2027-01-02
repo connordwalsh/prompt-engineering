@@ -37,9 +37,18 @@ flowchart TD
     G -->|Yes| H[Project Configuration Statement]
     D --> R[Check linked project defaults]
     H --> R
-    R --> I[Clarify, scope, write and review]
+    R --> I[Discover intent and verify prerequisites]
     C --> I
-    I --> J[Present one copyable prompt]
+    I --> T{Original walkthrough approved?}
+    T -->|Corrections| I
+    T -->|Yes| U[Consider improvements with the user]
+    U -->|Accepted idea needs detail| V[Focused discovery and approval]
+    V -->|Approved| U
+    U -->|Goal changes| I
+    U -->|User finishes exploration| W{Revised walkthrough approved?}
+    W -->|Corrections| X[Resolve and repeat in full]
+    X --> W
+    W -->|Yes| J[Write, review and present one copyable prompt]
     J --> K{Explicit delivery permission?}
     K -->|No| L[Leave prompt with user]
     K -->|Yes| N[Verify destination and deliver once]
@@ -58,13 +67,19 @@ The two starting options in a new drafting chat are a **Project Initialization S
 
 Keep the two configuration-related conversation references separate. The first identifies **where the PIS was written** in PE. The second identifies **where the PIS was applied** in the destination project. Renaming either conversation leaves its role unchanged. A matching title, copied PIS or local brief cannot establish eligibility for a PCS.
 
+## Interview progression
+
+The shared interview flow in [framework.json](../framework.json) describes the allowed moves for all three routes. Events mean decisions in context. A pause, a request for speed, a sample preference and an answer about permission to use a source confer no approval. Stay at the open decision if no transition applies. Keep the original comparison point on changed-goal reviews. The focused review covers one accepted addition. The revised review covers the whole vision even if no ideas were added.
+
+Use the [interview](../.agents/skills/interview-for-prompt/SKILL.md) and [scope](../.agents/skills/develop-prompt-scope/SKILL.md) skills for judgment and presentation. The map supports offline simulation. It does not run a chat, persist interviews, grant delivery or parse replies. The Python checks can validate transitions and the five color and label pairs. Use [the scenarios](../CHECKS.md) for reasoning and client behavior.
+
 ## Seven skill contracts
 
 | Skill | Inputs | Expected result and stopping point |
 | --- | --- | --- |
 | [Manage PE projects](../.agents/skills/manage-pe-projects/SKILL.md) | Request, project identity, available metadata and relevant private profile | Resolve the destination, maintain local references, check standing rules and verify PIS and PCS outcomes. Stop before a write to an ambiguous destination. |
-| [Interview for a prompt](../.agents/skills/interview-for-prompt/SKILL.md) | User's idea, route, known facts and unsettled choices | Ask one useful question at a time. Recap the goal and distinguish decisions from assumptions. Respect delegation and requests to finish. |
-| [Develop scope](../.agents/skills/develop-prompt-scope/SKILL.md) | Agreed goal, dependencies, constraints and exceptions | Walk through one representative case and a complication. Resolve consequential additions before treating them as required. |
+| [Interview for a prompt](../.agents/skills/interview-for-prompt/SKILL.md) | User's idea, route, known facts and unsettled choices | Probe plausible misreadings, priorities and access. Track decisions in the conversation, present the original walkthrough and wait for approval. |
+| [Develop scope](../.agents/skills/develop-prompt-scope/SKILL.md) | Agreed goal, dependencies, constraints and exceptions | Weigh recommendations, develop accepted changes and obtain approval of the full revised walkthrough before any writer runs. |
 | [Write a PIS](../.agents/skills/write-project-initialization/SKILL.md) | Recurring work, resources, autonomy, standards and verification needs | Write nine sections by default. Delegate skill implementation and verification to the receiving agent. |
 | [Write an EP](../.agents/skills/write-implementation-prompt/SKILL.md) | Refreshed defaults and one assignment | Produce an executable first message that contains the essential context, scope and completion checks. |
 | [Write a PCS](../.agents/skills/write-project-configuration/SKILL.md) | Eligible conversation, deployed baseline and intended change | Specify only the affected rules and dependent updates. Preserve unrelated work. Check an affected and an unaffected case. |

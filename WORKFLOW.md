@@ -7,7 +7,7 @@ Start a new chat here to set up a project or prepare one assignment. If the kind
 | “Set up Family Cookbook to organize recipes and preserve our family stories.” | `PIS \| Family Cookbook` | The cookbook project's **Project Configuration** chat |
 | “Write an EP for Family Cookbook to edit Dad’s onion soup recipe.” | `EP \| Family Cookbook \| Onion Soup` | A new chat named `Onion Soup` in Family Cookbook |
 
-**PIS** means Project Initialization Statement. **EP** means Engineered Prompt. When your intention is unclear, PE asks which you need. You can answer in plain language, switch mid-chat, or say “Use your judgment and finish the prompt.” Protected or unavailable title controls leave you with a suggested title.
+**PIS** means Project Initialization Statement. **EP** means Engineered Prompt. When your intention is unclear, PE asks which you need. You can answer in plain language, switch mid-chat, or delegate routine decisions. Both walkthroughs still need your approval. Protected or unavailable title controls leave you with a suggested title.
 
 ## Changing an initialized project
 
@@ -31,14 +31,16 @@ Ask “List active projects,” “Refresh the register,” “What do you remem
 
 ## How a draft develops
 
-1. **[Interview](.agents/skills/interview-for-prompt/SKILL.md).** Expect a deeper conversation, usually one question per turn. For an open-ended brief, six to ten questions is a guide. Clear details, delegated choices and requests for speed shorten it.
-2. **[Develop the scope](.agents/skills/develop-prompt-scope/SKILL.md).** Compare the goal with an outcome that would disappoint you. Work through an ordinary case, a complication and the tradeoffs worth deciding.
-3. **Write the prompt.** The [PIS writer](.agents/skills/write-project-initialization/SKILL.md) specifies recurring skills, efficient workflows, checks and an initialization status window. Its follow-up PCS addresses only the requested changes. The [EP writer](.agents/skills/write-implementation-prompt/SKILL.md) gives a work chat one complete assignment.
-4. **[Check the handoff](.agents/skills/review-implementation-prompt/SKILL.md).** You'll get the complete prompt in one copyable block. Ask for revisions here to get a full replacement.
-5. **Set up a new project if you want.** With the finished PIS, PE asks whether to create the project, start its `Project Configuration` chat, send the PIS for implementation and check the result here. One yes covers those steps. For an existing project, PE checks what remains.
-6. **Start the work if you want.** Once we've agreed on an EP, PE will show the proposed chat name and project when asking whether to start work. Saying yes sends the EP as the first message. Codex names the chat and checks the result automatically. It uses the short task name unless you specify a title or the project has its own naming rule. You can decline, request edits, or say “Just give me the prompt.” If there are two projects with the same name, PE will clarify the destination. If direct creation is unavailable, copy the EP into the intended project yourself.
+1. **[Discovery](.agents/skills/interview-for-prompt/SKILL.md).** Expect one focused question at a time. PE explores what could go wrong, which rules apply, where you can compromise and what the receiving agent can actually access. When a detail is hard to describe, compare small samples. Ask for options if you are unsure.
+2. **Approve the original walkthrough.** Follow the whole plan, assumptions and success checks. Correct anything that feels off. PE investigates and shows the corrected plan again. A clear brief goes straight to this step.
+3. **[Explore recommendations](.agents/skills/develop-prompt-scope/SKILL.md).** Consider alternatives one decision at a time. You'll see benefits, drawbacks, costs and effects on earlier choices. Reject, modify or accept, including conditions. An idea needing clarification gets its own short interview and approval. If your goal changes, review the updated plan before resuming. You decide when to stop.
+4. **Approve the revised walkthrough.** Review the whole result and changes since your first approval. Even with no additions, this approval is required before drafting. Speed and delegation can shorten discussion. “Continue” resumes an open question.
+5. **[Review the handoff](.agents/skills/review-implementation-prompt/SKILL.md).** The [PIS writer](.agents/skills/write-project-initialization/SKILL.md) covers recurring skills, efficient workflows and a setup report. The PCS changes only affected rules. The [EP writer](.agents/skills/write-implementation-prompt/SKILL.md) prepares one assignment. You get a clean Markdown prompt in one copyable block.
+6. **Choose delivery separately.** With a finished PIS, PE offers to establish the project, send the statement to its Project Configuration chat and check the result here. For an EP, PE previews the new work chat title and project. Your explicit title wins, followed by the project naming rule and then the short task name. PE verifies the title automatically. You can decline, request edits or ask for the prompt alone.
 
-## After you approve a PIS or PCS
+**Reading the interview.** Your requirements stay green. Codex assumptions move from red to purple when you approve them. Recommendations move from yellow to blue on acceptance. Short Markdown labels preserve these distinctions when colors are unavailable or unreadable. Ask to see the decision record at any time. It stays in this conversation.
+
+## After you authorize implementation of a PIS or PCS
 
 The configuration agent implements the statement. Your original PE chat, such as `PIS | Family Cookbook`, waits for that specific response, checks the approved requirements against the available evidence and gives you one short summary. It tells you what changed, what PE could verify, what the other agent reported without proof and any next step. An EP still starts its own work chat.
 
